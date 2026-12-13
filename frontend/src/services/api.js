@@ -42,7 +42,13 @@ api.interceptors.response.use(
     const { config, response } = err;
     const isAuthEndpoint = config && AUTH_ENDPOINTS_TO_SKIP.some((p) => config.url?.includes(p));
 
-    if (response?.status !== 401 || isAuthEndpoint || config._retry) {
+    // A 403 with a CSRF message means the session cookies are alive but this tab
+// has no matching token/csrf in localStorage. Refresh re-issues both, so treat
+// it like an expired token: refresh once, then retry.
+    const isCsrf403 =
+      response?.status === 403 && /csrf/i.test(String(response?.data?.message || ''));
+
+    if ((response?.status !== 401 && !isCsrf403) || isAuthEndpoint || config._retry) {
       throw err;
     }
     config._retry = true;
