@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { lockScroll } from '@/utils/scrollLock';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -16,8 +17,7 @@ export function useDialog(open, ref, onClose) {
   useEffect(() => {
     if (!open) return undefined;
     const opener = document.activeElement;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll();
     ref.current?.focus();
 
     const onKey = (e) => {
@@ -47,7 +47,7 @@ export function useDialog(open, ref, onClose) {
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
+      unlock();
       opener?.focus?.();
     };
   }, [open, ref]);

@@ -1,37 +1,25 @@
-# Phase 7 - Polish, performance, QA
+# UI/UX pass: official-site layout, compact text, scroll + upload fixes
 
-Full write-up: docs/rebuild/12-redesign-v2.md. Earlier phases: docs/rebuild/changes/phase-5.md, phase-6.md.
+## Kilichorekebishwa (bugs)
+- **Modal haikuscroll** (`components/ui/modal.jsx`): `!overflow-visible` ilizima `form-scroll`, kwa hiyo
+  fomu ndefu (Project, Blog, Media) zilikatwa na vitufe vya Upload/Save havikufikika.
+  Sasa: header inabaki juu, sehemu ya maudhui tu ndiyo inascroll (`max-h` kwa `dvh`), bottom-sheet kwenye simu.
+- **Scroll lock iliyoharibika**: kila component ilihifadhi/kurudisha `body.overflow` yenyewe, kufunga modals
+  nje ya mpangilio kuliacha ukurasa `overflow:hidden` milele. Mpya: `utils/scrollLock.js` (counter) inatumika na
+  Modal, useDialog, Navbar menu, CommandPalette.
+- **Admin Sidebar** haikuscroll kwenye skrini fupi (Logout/vitu vya chini vilikatwa): nav sasa `overflow-y-auto`,
+  urefu kwa `dvh`, drawer ya simu ina `max-h`.
+- **Uploads**: hakuna tena `Content-Type: multipart/form-data` ya mkono (browser iweke boundary yenyewe);
+  makosa ya upload (413, 401/403, mtandao) sasa yanaonekana kama toast badala ya kushindwa kimya;
+  file input inareset ili uweze kuchagua faili ile ile tena; input iliyofichwa ndani ya label inabaki clickable kwenye simu.
 
-## Files
-Added
-- frontend/src/utils/image.js - optional srcset / blur-up URLs (Supabase transforms, off by default)
-- frontend/src/components/ui/ProgressiveImage.jsx - sized, lazy/priority image with fade-in
-- frontend/public/icon-192.png, icon-512.png, icon-512-maskable.png, og-default.jpg (was referenced but missing)
-- docs/rebuild/12-redesign-v2.md, docs/rebuild/changes/phase-5.md, phase-6.md
+## UI/UX (official website)
+- Header full-width yenye mstari wa chini (si pill inayoelea), urefu 60px -> 48px ukiscroll, active link = underline ya accent.
+- Maandishi yamepunguzwa: body 15-16px (ilikuwa 17-18), vichwa na hero vimepungua (`tokens.css` + `tailwind.config.js`);
+  Hero, SectionHeader, menu ya simu, Admin titles vimebanwa.
+- Spacing ya sehemu imepunguzwa (~9rem -> ~5.5rem), container 1200px, mistari ya hairline kati ya sections,
+  radius ndogo zaidi (6/10/14/18), scrollbar nyembamba, `scrollbar-gutter: stable` (hakuna kuruka ukurasa).
 
-Changed
-- frontend/index.html - early request + cover preload for deep links; clean fallback description; og:image size tags
-- frontend/src/services/api.js - requestEarly() reuses that request for getProjectBySlug / getPostBySlug
-- frontend/src/components/ui (ProgressiveImage used by): projects/ProjectCover.jsx, projects/DeviceFrame.jsx (srcset), sections/SelectedWork.jsx, sections/LatestWriting.jsx, blog/PostCard.jsx, pages/BlogDetailPage.jsx
-- frontend/src/components/projects/ProjectCards.jsx, ProjectList.jsx, pages/ProjectsPage.jsx - heading level prop (fixes the h1 -> h3 skip axe found on /projects)
-- frontend/src/index.css - .img-fade
-- frontend/public/favicon.svg, favicon.ico, apple-touch-icon.png, manifest.json - new palette, installable icons, dark theme colours
-
-## Verified
-- eslint clean, check:design passed, builds OK; unit tests for helpers (about, image) pass.
-- Bundle: Home first-load JS 139.9 KB gzip (budget 150).
-- Lighthouse mobile (mock API, 1 vCPU, 2-3 runs): Home perf 74-77, LCP 0.8 s, CLS 0; case study perf 62-72, LCP 4.0-4.5 s; post perf 59-70, LCP 4.1-4.3 s; Accessibility 100, Best practices 96, SEO 100 everywhere. Run-to-run variance is large (Home TBT 580-1,570 ms; one 13 s Speed Index outlier).
-- Sweep: 10 public pages x 5 widths x 2 themes: no horizontal overflow, no broken images, no app console errors; axe clean at 1440 in both themes (after the /projects heading fix; re-checked on grid, list and Home).
-- Motion and reduced-motion audit on 10 pages (see doc 12).
-- Brand assets rendered and viewed.
-
-## NOT verified / not met
-- LCP < 2.0 s is NOT met on case studies and posts in the lab (4.0-4.5 s). The early request did not measurably help. Real fix = prerender those pages (outside this task's scope). See doc 12.
-- Lighthouse on your real deployment, a real phone, field data.
-- Srcset/blur-up against a real Supabase bucket (URL mapping unit-tested only); fade-in not inspected by eye.
-- Firefox / Safari (including printing /resume), screen reader, forced-colors.
-- Home, Work and case-study pages were swept for overflow, errors and axe in this phase but not re-inspected visually (their visuals belong to Phases 3-4).
-- Static og:image is a relative path; some crawlers ignore it.
-
-## Cleanup (still in your upload; safe to delete)
-frontend/src/utils/sampleData.js, frontend/src/pages/ProfilePage.jsx, frontend/src/pages/ExperiencePage.jsx, frontend/src/pages/SkillsPage.jsx
+## Faili
+Angalia zip: `frontend/src/**`, `frontend/tailwind.config.js`, `GIT-RESUME.md`.
+Imethibitishwa: `vite build`, `npm run check:design`, `eslint` (0 errors).

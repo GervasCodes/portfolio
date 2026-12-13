@@ -69,6 +69,7 @@ export default function AdminProjectsPage() {
 
   const handleCoverUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-picking the same file after a failed upload
     if (!file) return;
     const { data } = await uploadFile(file, { kind: 'image', relatedTo: 'project' });
     if (data?.file_url) setForm((f) => ({ ...f, cover_image_url: data.file_url }));

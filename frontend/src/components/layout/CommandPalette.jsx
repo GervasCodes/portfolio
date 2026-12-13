@@ -1,3 +1,4 @@
+import { lockScroll } from '@/utils/scrollLock';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -61,12 +62,11 @@ export default function CommandPalette() {
     previouslyFocused.current = document.activeElement;
     setQuery('');
     setActive(0);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll();
     const t = window.setTimeout(() => inputRef.current?.focus(), 30);
     return () => {
       window.clearTimeout(t);
-      document.body.style.overflow = prevOverflow;
+      unlock();
       previouslyFocused.current?.focus?.();
     };
   }, [open]);

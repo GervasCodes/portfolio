@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 const ToastContext = createContext(null);
@@ -28,6 +28,13 @@ export function ToastProvider({ children }) {
     if (tone !== 'error') setTimeout(() => dismiss(id), 5000);
     return id;
   }, [dismiss]);
+
+  // services/upload.js can't use hooks, so it announces failures with a window event.
+  useEffect(() => {
+    const onUploadError = (e) => push('error', `Upload failed: ${e.detail}`);
+    window.addEventListener('upload:error', onUploadError);
+    return () => window.removeEventListener('upload:error', onUploadError);
+  }, [push]);
 
   const api = useMemo(() => ({
     success: (m) => push('success', m),

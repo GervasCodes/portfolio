@@ -36,6 +36,7 @@ export default function AdminProfilePage() {
 
   const handleAvatarUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-picking the same file after a failed upload
     if (!file) return;
     const { data } = await uploadFile(file, { kind: 'image', relatedTo: 'profile' });
     if (data?.file_url) setProfile((p) => ({ ...p, avatar_url: data.file_url }));
@@ -43,6 +44,7 @@ export default function AdminProfilePage() {
 
   const handleResumeUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-picking the same file after a failed upload
     if (!file) return;
     const { data } = await uploadFile(file, { kind: 'resume', relatedTo: 'profile' });
     if (data?.file_url) setProfile((p) => ({ ...p, resume_url: data.file_url }));

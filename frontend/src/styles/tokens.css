@@ -89,11 +89,11 @@
   --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radius scale: 8 / 14 / 22 / 32 + full */
-  --radius-1: 8px;    /* tags, code, small chips            */
-  --radius-2: 14px;   /* inputs, small cards, menus         */
-  --radius-3: 22px;   /* cards, panels                      */
-  --radius-4: 32px;   /* hero panels, bento tiles, media    */
+  /* Radius scale: 6 / 10 / 14 / 18 + full (tighter = more "official site") */
+  --radius-1: 6px;    /* tags, code, small chips            */
+  --radius-2: 10px;   /* inputs, small cards, menus         */
+  --radius-3: 14px;   /* cards, panels                      */
+  --radius-4: 18px;   /* hero panels, bento tiles, media    */
 
   /* Accent glow for hover / focus (theme-aware through --accent) */
   --glow: 0 0 0 1px rgb(var(--accent) / 0.55), 0 10px 48px -10px rgb(var(--accent) / 0.5);
@@ -106,16 +106,16 @@
   --dur-slower: 600ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Type scale (body 17 -> 18 px fluid, line-height 1.6) */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 1.875rem;
-  --text-3xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  --text-4xl: clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem);
-  --text-display: clamp(2.5rem, 2rem + 4vw, 5rem);
+  /* Type scale (compact, official-site: body 15 -> 16 px fluid, line-height 1.6) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-4xl: clamp(1.75rem, 1.5rem + 1.4vw, 2.5rem);
+  --text-display: clamp(2rem, 1.6rem + 2.2vw, 3.25rem);
 
   /* Spacing: 4 px base. Section rhythm is fluid. */
   --space-1: 0.25rem;
@@ -128,11 +128,11 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --space-10: 8rem;
-  --space-section: clamp(4.5rem, 3rem + 7vw, 9rem);
-  --gutter: clamp(1rem, 0.4rem + 3vw, 2.5rem);
+  --space-section: clamp(3rem, 2.4rem + 3.5vw, 5.5rem);
+  --gutter: clamp(1rem, 0.5rem + 2.2vw, 2rem);
 
   /* Fallback until the Navbar measures its real height on mount. */
-  --navbar-h: 72px;
+  --navbar-h: 60px;
 }
 
 /* Print: always the light palette, whatever the on-screen theme. ----------- */

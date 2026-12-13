@@ -3,13 +3,13 @@ import Sidebar from './Sidebar';
 /** Shared dashboard shell (Sidebar + content area) for every admin page except /admin/login. */
 export default function AdminShell({ title, description, children }) {
   return (
-    <div className="min-h-screen p-4 md:p-6 flex flex-col md:flex-row gap-6">
+    <div className="min-h-[100dvh] p-3 md:p-5 flex flex-col md:flex-row gap-5 items-start">
       <Sidebar />
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 w-full">
         {(title || description) && (
-          <div className="mb-6 pb-5 border-b border-ink/5">
-            {title && <h1 className="font-display text-2xl font-bold tracking-tight">{title}</h1>}
-            {description && <p className="text-sm text-muted mt-1.5">{description}</p>}
+          <div className="mb-5 pb-4 border-b border-ink/5">
+            {title && <h1 className="font-display text-xl font-semibold tracking-tight">{title}</h1>}
+            {description && <p className="text-sm text-muted mt-1">{description}</p>}
           </div>
         )}
         {children}

@@ -46,6 +46,7 @@ export default function AdminCertificatesPage() {
 
   const handleBadgeUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-picking the same file after a failed upload
     if (!file) return;
     const { data } = await uploadFile(file, { kind: 'image', relatedTo: 'certificate' });
     if (data?.file_url) setForm((f) => ({ ...f, badge_image_url: data.file_url }));

@@ -9,10 +9,10 @@ export default function SectionHeader({
 }) {
   return (
     <header
-      className={`mb-10 md:mb-14 ${sticky ? 'md:sticky md:top-[calc(var(--navbar-h)+1rem)] md:self-start' : ''} ${className}`}
+      className={`mb-6 md:mb-8 ${sticky ? 'md:sticky md:top-[calc(var(--navbar-h)+1rem)] md:self-start' : ''} ${className}`}
     >
       {(number || eyebrow) && (
-        <div className="mb-3">
+        <div className="mb-2">
           {eyebrow && (
             <p className="section-label">
               {eyebrow}
@@ -20,10 +20,10 @@ export default function SectionHeader({
           )}
         </div>
       )}
-      <Heading className="font-display text-3xl md:text-4xl font-normal leading-[1.05] tracking-tight text-balance">
+      <Heading className="font-display text-2xl md:text-3xl font-semibold leading-tight tracking-tight text-balance">
         {title}
       </Heading>
-      {description && <p className="mt-4 text-muted max-w-2xl">{description}</p>}
+      {description && <p className="mt-2 text-sm text-muted max-w-2xl">{description}</p>}
     </header>
   );
 }

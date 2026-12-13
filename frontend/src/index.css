@@ -6,6 +6,7 @@
 
 html {
   -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   font-synthesis: none;
   text-size-adjust: 100%;
@@ -186,19 +187,21 @@ h1.font-display, h2.font-display, h3.font-display, h4.font-display { font-weight
 }
 
 /* ---- Scrollbar --------------------------------------------------------- */
-::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
-::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.4); border-radius: 999px; border: 2px solid rgb(var(--bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.4); border-radius: 999px; border: 1px solid rgb(var(--bg)); }
 ::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted)); }
 * { scrollbar-color: rgb(var(--muted) / 0.45) transparent; }
 
 /* ---- Layout ------------------------------------------------------------ */
 .container-page {
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
   padding-inline: var(--gutter);
 }
 .section-y { padding-block: var(--space-section); }
+/* Official-site rhythm: sections are separated by a hairline, not just whitespace. */
+.section-y + .section-y { border-top: 1px solid rgb(var(--line) / var(--line-alpha)); }
 .grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -253,7 +256,10 @@ h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
 select.input-field { color-scheme: inherit; }
 
 /* A scrollable area inside a form (long textareas, previews, option lists). */
-.form-scroll { overflow-y: auto; scrollbar-width: thin; }
+.form-scroll { overflow-y: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.modal-body { scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+/* Native file inputs hidden inside a <label> stay clickable on iOS/Android. */
+label > input[type='file'].hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; display: block; }
 
 /* Loading placeholder: a calm opacity pulse (functional, removed for reduced motion). */
 .skeleton {

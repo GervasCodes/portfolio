@@ -27,21 +27,21 @@ export default {
       '3xl': 'var(--radius-4)',
       full: '9999px',
     },
-    // Type scale: body 17-18 px fluid, line-height 1.6.
+    // Type scale: compact. Body 15-16 px fluid, line-height 1.6.
     fontSize: {
-      xs: ['0.8125rem', { lineHeight: '1.25rem' }],
-      sm: ['0.9375rem', { lineHeight: '1.5rem' }],
+      xs: ['0.75rem', { lineHeight: '1.1rem' }],
+      sm: ['0.8125rem', { lineHeight: '1.25rem' }],
       base: ['var(--text-base)', { lineHeight: '1.6' }],
-      lg: ['1.25rem', { lineHeight: '1.7rem' }],
-      xl: ['1.5rem', { lineHeight: '2rem' }],
-      '2xl': ['1.875rem', { lineHeight: '2.3rem' }],
-      '3xl': ['var(--text-3xl)', { lineHeight: '1.1' }],
-      '4xl': ['var(--text-4xl)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-      '5xl': ['clamp(2.25rem, 1.8rem + 2.4vw, 3.5rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
-      '6xl': ['clamp(2.5rem, 1.9rem + 3vw, 4rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-      '7xl': ['clamp(2.75rem, 2rem + 4vw, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.025em' }],
+      lg: ['1.0625rem', { lineHeight: '1.5rem' }],
+      xl: ['1.25rem', { lineHeight: '1.75rem' }],
+      '2xl': ['1.5rem', { lineHeight: '2rem' }],
+      '3xl': ['var(--text-3xl)', { lineHeight: '1.15' }],
+      '4xl': ['var(--text-4xl)', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
+      '5xl': ['clamp(2rem, 1.7rem + 1.6vw, 2.75rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+      '6xl': ['clamp(2.25rem, 1.8rem + 2vw, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+      '7xl': ['clamp(2.5rem, 2rem + 2.4vw, 3.75rem)', { lineHeight: '1.06', letterSpacing: '-0.025em' }],
       // Hero headline.
-      display: ['var(--text-display)', { lineHeight: '1.05', letterSpacing: '-0.025em' }],
+      display: ['var(--text-display)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
     },
     // Layered soft shadows. `shadow` (no suffix) = card.
     boxShadow: {
@@ -90,7 +90,7 @@ export default {
         30: '7.5rem',
       },
       maxWidth: {
-        page: '1280px',
+        page: '1200px',
         measure: '68ch',
       },
       transitionDuration: {

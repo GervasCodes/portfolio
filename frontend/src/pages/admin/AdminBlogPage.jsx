@@ -55,6 +55,7 @@ export default function AdminBlogPage() {
 
   const handleCoverUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-picking the same file after a failed upload
     if (!file) return;
     const { data } = await uploadFile(file, { kind: 'image', relatedTo: 'blog' });
     if (data?.file_url) setForm((f) => ({ ...f, cover_image_url: data.file_url }));
@@ -62,6 +63,7 @@ export default function AdminBlogPage() {
 
   const handleVideoUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-picking the same file after a failed upload
     if (!file) return;
     const { data } = await uploadFile(file, { kind: 'video', relatedTo: 'blog' });
     if (data?.file_url) setForm((f) => ({ ...f, video_url: data.file_url }));

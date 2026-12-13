@@ -57,8 +57,8 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-full md:w-64 shrink-0 md:h-[calc(100vh-2rem)] md:sticky md:top-4">
-      <div className="surface rounded-2xl p-4 h-full flex flex-col">
+    <aside className="w-full md:w-60 shrink-0 md:h-[calc(100dvh-2rem)] md:sticky md:top-4">
+      <div className="surface rounded-2xl p-4 h-full flex flex-col min-h-0">
         {/* Mobile: compact top bar (logo + hamburger + logout) that opens a
             proper drawer below it, instead of a horizontally-scrolling nav
             that only ever showed a couple of items at a time. Desktop
@@ -101,7 +101,7 @@ export default function Sidebar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="md:hidden overflow-hidden mt-2"
+              className="md:hidden overflow-y-auto max-h-[70dvh] mt-2"
             >
               <div className="flex flex-col gap-1 pt-2 border-t border-ink/10">
                 <NavLinks pathname={pathname} onNavigate={() => setOpen(false)} />
@@ -111,13 +111,13 @@ export default function Sidebar() {
         </AnimatePresence>
 
         {/* Desktop sidebar nav */}
-        <nav aria-label="Admin" className="hidden md:flex md:flex-col gap-1">
+        <nav aria-label="Admin" className="hidden md:flex md:flex-col gap-1 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
           <NavLinks pathname={pathname} />
         </nav>
 
         <button
           onClick={handleLogout}
-          className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-ink/60 hover:text-danger hover:bg-danger/5 transition-colors shrink-0 mt-4"
+          className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-ink/60 hover:text-danger hover:bg-danger/5 transition-colors shrink-0 mt-3 border-t border-line pt-3"
         >
           <LogOut size={16} />
           Logout

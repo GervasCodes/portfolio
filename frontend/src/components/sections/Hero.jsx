@@ -22,8 +22,8 @@ export default function Hero({ profile, siteTitle }) {
   return (
     <section className="relative isolate overflow-hidden" aria-labelledby="hero-title">
       <div
-        className="container-page relative z-[2] grid gap-12 pb-20 lg:min-h-[min(calc(100svh-4rem),56rem)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24"
-        style={{ paddingTop: 'calc(var(--navbar-h) + 2.5rem)' }}
+        className="container-page relative z-[2] grid gap-8 pb-12 lg:min-h-[min(calc(100svh-4rem),38rem)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-16"
+        style={{ paddingTop: 'calc(var(--navbar-h) + 1.5rem)' }}
       >
         <div className="lg:col-span-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
@@ -36,7 +36,7 @@ export default function Hero({ profile, siteTitle }) {
             )}
           </div>
 
-          {profile?.title && <p className="section-label mt-8">{profile.title}</p>}
+          {profile?.title && <p className="section-label mt-5">{profile.title}</p>}
 
           <h1
             id="hero-title"
@@ -58,38 +58,38 @@ export default function Hero({ profile, siteTitle }) {
           </h1>
 
           {profile?.tagline && (
-            <p className="mt-8 max-w-xl text-xl leading-snug text-muted md:text-2xl">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
               {profile.tagline}
             </p>
           )}
 
-          <div className="mt-10 flex flex-wrap items-center gap-3 md:gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 md:gap-3">
             <Button
               href={email ? `mailto:${email}` : '/contact'}
-              size="lg"
+              size="md"
               icon={<ArrowRight size={18} aria-hidden="true" />}
             >
               Start a project
             </Button>
-            <Button href="/projects" variant="secondary" size="lg">
+            <Button href="/projects" variant="secondary" size="md">
               See the work
             </Button>
-            <Button href={profile?.resume_url || '/resume'} variant="ghost" size="lg">
+            <Button href={profile?.resume_url || '/resume'} variant="ghost" size="md">
               Resume
             </Button>
           </div>
 
           {years > 0 && (
-            <p className="mt-10 text-sm text-muted">
-              <span className="font-display text-3xl text-ink">{years}</span>{' '}
+            <p className="mt-6 text-sm text-muted">
+              <span className="font-display text-2xl text-ink">{years}</span>{' '}
               {years === 1 ? 'year' : 'years'} building for the web
             </p>
           )}
         </div>
 
-        <div className="mx-auto w-full max-w-xs sm:max-w-sm lg:col-span-4 lg:max-w-none">
+        <div className="mx-auto w-full max-w-[14rem] sm:max-w-[16rem] lg:col-span-4 lg:max-w-[18rem] lg:justify-self-end">
           <figure className="relative m-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface-2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface-2">
               {profile?.avatar_url ? (
                 <>
                   <img
@@ -107,7 +107,7 @@ export default function Hero({ profile, siteTitle }) {
                   <PlaceholderArt seed={name} className="absolute inset-0 h-full w-full" />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 flex items-center justify-center font-display text-8xl text-ink/70"
+                    className="absolute inset-0 flex items-center justify-center font-display text-5xl text-ink/70"
                   >
                     {words.map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
                   </span>

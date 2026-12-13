@@ -8,9 +8,10 @@ import { useNavLinks } from '@/hooks/useNavLinks';
 import { useProfile } from '@/hooks/useProfile';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { useCommandPalette } from '@/hooks/useCommandPalette';
+import { lockScroll } from '@/utils/scrollLock';
 
 /**
- * Floating glass navbar (glass is allowed only here and in the command palette).
+ * Official-site header: full-width bar, hairline bottom border (glass is allowed only here and in the command palette).
  *  - shrinks after 24 px of scroll (height + width; the page offset does NOT
  *    change, so there is no layout shift)
  *  - sliding active-link indicator (framer-motion layoutId; instant under
@@ -21,7 +22,7 @@ import { useCommandPalette } from '@/hooks/useCommandPalette';
 
 // Page offset: 12 px gap above the bar + 64 px bar + 4 px breathing room.
 // Pages read it as `var(--navbar-h)`; it is fixed so shrinking never moves content.
-const NAV_OFFSET = '80px';
+const NAV_OFFSET = '60px';
 const EASE = [0.22, 1, 0.36, 1];
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -77,8 +78,7 @@ export default function Navbar() {
   // Open menu: lock page scroll, Escape closes, Tab stays inside header + overlay.
   useEffect(() => {
     if (!open) return undefined;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll();
     overlayRef.current?.querySelector('a[href]')?.focus();
 
     const onKey = (e) => {
@@ -96,27 +96,26 @@ export default function Navbar() {
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlock();
       window.removeEventListener('keydown', onKey);
     };
   }, [open, closeMenu]);
 
   return (
     <>
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 pt-3 pointer-events-none">
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+        <div className="glass !rounded-none !border-x-0 !border-t-0 !shadow-none">
         <div className="container-page">
           <nav
             aria-label="Primary"
-            className={`pointer-events-auto glass mx-auto flex items-center justify-between gap-2 rounded-full pl-2 pr-2 md:pl-3
-              transition-[height,max-width] duration-slow ease-standard
-              ${scrolled ? 'h-12 max-w-4xl' : 'h-16 max-w-5xl'}`}
+            className={`flex items-center justify-between gap-3 transition-[height] duration-slow ease-standard ${scrolled ? 'h-12' : 'h-[60px]'}`}
           >
             <Link
               to="/"
               aria-label={`${name} — home`}
               className="flex min-h-11 min-w-0 shrink items-center gap-2.5 rounded-full pr-2 text-ink"
             >
-              <span className="truncate font-display text-lg leading-none tracking-tight">{name}</span>
+              <span className="truncate font-display text-base font-semibold leading-none tracking-tight">{name}</span>
             </Link>
 
             <ul className="hidden shrink-0 items-center gap-0.5 md:flex">
@@ -125,7 +124,7 @@ export default function Navbar() {
                   <NavLink
                     to={link.href}
                     className={({ isActive }) =>
-                      `relative inline-flex min-h-11 items-center rounded-full px-4 text-sm transition-colors duration-fast ${
+                      `relative inline-flex min-h-10 items-center rounded-md px-3 text-sm transition-colors duration-fast ${
                         isActive ? 'text-ink font-medium' : 'text-muted hover:text-ink'
                       }`
                     }
@@ -136,7 +135,7 @@ export default function Navbar() {
                           <motion.span
                             layoutId="nav-active"
                             aria-hidden="true"
-                            className="absolute inset-0 rounded-full bg-ink/10"
+                            className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent"
                             transition={{ duration: 0.3, ease: EASE }}
                           />
                         )}
@@ -155,7 +154,7 @@ export default function Navbar() {
                 aria-label="Search and commands"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Control+K Meta+K"
-                className="hidden h-11 w-11 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink md:inline-flex"
+                className="hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink md:inline-flex"
               >
                 <SearchIcon size={18} aria-hidden="true" />
               </button>
@@ -164,7 +163,7 @@ export default function Navbar() {
                 onClick={openPalette}
                 aria-label="Search and commands"
                 aria-haspopup="dialog"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink md:hidden"
               >
                 <SearchIcon size={18} aria-hidden="true" />
               </button>
@@ -176,12 +175,13 @@ export default function Navbar() {
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 aria-expanded={open}
                 aria-controls="mobile-nav-menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink md:hidden"
               >
                 {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               </button>
             </div>
           </nav>
+        </div>
         </div>
       </header>
 
@@ -199,19 +199,19 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: EASE }}
           >
-            <div className="container-page flex min-h-full flex-col justify-between pb-10 pt-28">
+            <div className="container-page flex min-h-full flex-col justify-between pb-10 pt-20">
               <motion.ul variants={listVariants} initial="hidden" animate="show" className="space-y-1">
                 {links.map((link) => (
                   <motion.li key={link.href} variants={itemVariants}>
                     <NavLink
                       to={link.href}
                       className={({ isActive }) =>
-                        `group flex min-h-14 items-baseline gap-4 border-b border-line py-3 ${
+                        `group flex min-h-12 items-baseline gap-4 border-b border-line py-3 ${
                           isActive ? 'text-ink' : 'text-muted hover:text-ink'
                         }`
                       }
                     >
-                      <span className="font-display text-5xl leading-none tracking-tight">{link.label}</span>
+                      <span className="font-display text-2xl font-semibold leading-none tracking-tight">{link.label}</span>
                     </NavLink>
                   </motion.li>
                 ))}
@@ -222,7 +222,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.1 + links.length * 0.06, duration: 0.45, ease: EASE } }}
                 className="mt-10 flex flex-wrap items-center gap-3"
               >
-                <Button href={startHref} size="lg">Start a project</Button>
+                <Button href={startHref} size="md">Start a project</Button>
               </motion.div>
             </div>
           </motion.div>
