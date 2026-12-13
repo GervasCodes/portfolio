@@ -70,8 +70,8 @@ class ProjectModel extends BaseModel {
     return rows.map((r) => this._serialize(r));
   }
 
-  async search({ q, category, page = 1, limit = 9 }) {
-    const clauses = [`p.status = 'published'`];
+  async search({ q, category, page = 1, limit = 9, isAdmin = false }) {
+    const clauses = isAdmin ? ['1 = 1'] : [`p.status = 'published'`];
     const params = [];
 
     if (q) {

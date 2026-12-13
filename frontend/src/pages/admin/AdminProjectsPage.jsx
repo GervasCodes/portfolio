@@ -25,7 +25,7 @@ export default function AdminProjectsPage() {
   const [mediaProject, setMediaProject] = useState(null);
 
   const loadProjects = async () => {
-    const { data } = await PortfolioAPI.getProjects({ limit: 100 });
+    const { data } = await PortfolioAPI.getProjects({ limit: 100, drafts: 1 });
     setProjects(data || []);
   };
 
