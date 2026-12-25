@@ -29,10 +29,11 @@ const env = {
 
   // Aiven MySQL
   DB_HOST: readVar('DB_HOST', 'localhost'),
-  DB_PORT: Number(process.env.DB_PORT) || 3306,
-  DB_NAME: readVar('DB_NAME', 'portfolio'),
-  DB_USER: readVar('DB_USER', 'root'),
+  DB_PORT: Number(process.env.DB_PORT) || 5432,
+  DB_NAME: readVar('DB_NAME', 'defaultdb'),
+  DB_USER: readVar('DB_USER', 'avnadmin'),
   DB_PASSWORD: process.env.DB_PASSWORD || '',
+  DB_CA: process.env.DB_CA || '',
   DB_SSL: process.env.DB_SSL !== 'false', // Aiven requires SSL by default
 
   // Auth

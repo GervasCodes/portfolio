@@ -2,7 +2,7 @@ name: Tests
 
 # Runs the backend test suite and the frontend design check on every push and PR.
 # Kept separate from ci.yml (lint + build) on purpose, as that file's header asks.
-# The database integration test stays skipped here: it needs a real MySQL and
+# The database integration test stays skipped here: it needs a real PostgreSQL and
 # INTEGRATION_TEST_DB=1, so it is run locally against a throwaway database.
 
 on:

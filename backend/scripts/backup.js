@@ -22,7 +22,8 @@
    whereas GitHub Actions' scheduler runs independently of the app. */
 
 const zlib = require('zlib');
-const mysql = require('mysql2/promise');
+const { Client } = require('pg');
+const { connectionConfig } = require('../src/config/database');
 const env = require('../src/config/env');
 const { SupabaseStorageProvider } = require('../src/services/storage.service');
 
@@ -39,53 +40,33 @@ function timestampForFilename() {
   return new Date().toISOString().replace(/:/g, '-').replace(/\..+/, 'Z');
 }
 
-async function dumpDatabase(connection) {
-  const [tables] = await connection.query('SHOW TABLES');
-  const tableNames = tables.map((row) => Object.values(row)[0]);
-
-  const chunks = [
-    '-- Portfolio CMS database backup\n',
-    `-- Generated: ${new Date().toISOString()}\n`,
-    `-- Database: ${env.DB_NAME}\n\n`,
-    'SET FOREIGN_KEY_CHECKS=0;\n',
-    'SET NAMES utf8mb4;\n\n',
-  ];
-
+/** Data-only dump. Restore with: npm run migrate, then psql -f <file>. */
+async function dumpDatabase(client) {
+  // Parents before children, so foreign keys hold on restore.
+  const tables = ['profiles', 'projects', 'skills', 'experiences', 'blogs', 'certificates',
+    'achievements', 'contacts', 'media', 'settings', 'analytics_visits', 'admins',
+    'project_media', 'blog_post_views', 'blog_reactions', 'refresh_tokens', 'newsletter_subscribers'];
+  const literal = (v) => {
+    if (v === null) return 'NULL';
+    return client.escapeLiteral(typeof v === 'object' ? JSON.stringify(v) : String(v));
+  };
+  const chunks = [`-- Portfolio CMS data backup, ${new Date().toISOString()}\nBEGIN;\n`];
   let totalRows = 0;
-
-  for (const table of tableNames) {
-    // Migration bookkeeping table — reconstructing it on restore is
-    // actively wrong (a fresh restore should re-run migrations, not
-    // inherit the source DB's applied-migrations history).
-    if (table === '_migrations') continue;
-
-    const [[{ 'Create Table': createStatement }]] = await connection.query(
-      `SHOW CREATE TABLE \`${table}\``
-    );
-
-    chunks.push(`-- ----------------------------\n-- Table: ${table}\n-- ----------------------------\n`);
-    chunks.push(`DROP TABLE IF EXISTS \`${table}\`;\n`);
-    chunks.push(`${createStatement};\n\n`);
-
-    const [rows] = await connection.query(`SELECT * FROM \`${table}\``);
+  for (const table of tables) {
+    const { rows } = await client.query(`SELECT * FROM ${table} ORDER BY id`);
     totalRows += rows.length;
-
     for (let i = 0; i < rows.length; i += INSERT_BATCH_SIZE) {
       const batch = rows.slice(i, i + INSERT_BATCH_SIZE);
       const columns = Object.keys(batch[0]);
-      const columnList = columns.map((c) => `\`${c}\``).join(', ');
-      const valueRows = batch
-        .map((row) => `(${columns.map((c) => connection.escape(row[c])).join(', ')})`)
-        .join(',\n  ');
-
-      chunks.push(`INSERT INTO \`${table}\` (${columnList}) VALUES\n  ${valueRows};\n`);
+      const values = batch.map((r) => `(${columns.map((c) => literal(r[c])).join(', ')})`);
+      chunks.push(`INSERT INTO ${table} (${columns.join(', ')}) VALUES\n  ${values.join(',\n  ')};\n`);
     }
-    chunks.push('\n');
+    if (rows.length) {
+      chunks.push(`SELECT setval(pg_get_serial_sequence('${table}', 'id'), (SELECT MAX(id) FROM ${table}));\n`);
+    }
   }
-
-  chunks.push('SET FOREIGN_KEY_CHECKS=1;\n');
-
-  return { sql: chunks.join(''), tableCount: tableNames.length, totalRows };
+  chunks.push('COMMIT;\n');
+  return { sql: chunks.join(''), tableCount: tables.length, totalRows };
 }
 
 /** Deletes the oldest backups beyond the retention count. Filenames are
@@ -107,14 +88,8 @@ async function pruneOldBackups(provider, retentionCount = Number(process.env.BAC
 
 async function run() {
   const startedAt = Date.now();
-  const connection = await mysql.createConnection({
-    host: env.DB_HOST,
-    port: env.DB_PORT,
-    user: env.DB_USER,
-    password: env.DB_PASSWORD,
-    database: env.DB_NAME,
-    ssl: env.DB_SSL ? { rejectUnauthorized: false } : undefined,
-  });
+  const connection = new Client(connectionConfig());
+  await connection.connect();
 
   try {
     console.log(`[backup] Dumping database "${env.DB_NAME}" from ${env.DB_HOST}...`);

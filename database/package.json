@@ -14,7 +14,7 @@
   },
   "keywords": [
     "database",
-    "mysql",
+    "postgresql",
     "aiven",
     "migrations",
     "seeds",
@@ -23,7 +23,7 @@
   "author": "",
   "dependencies": {
     "dotenv": "^17.4.2",
-    "mysql2": "^3.23.2"
+    "pg": "^8.23.1"
   },
   "engines": {
     "node": ">=20.0.0",

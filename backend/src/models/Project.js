@@ -63,7 +63,7 @@ class ProjectModel extends BaseModel {
   async findFeatured(limit = 6) {
     const rows = await db.query(
       `SELECT p.*, ${FIRST_MEDIA_SUBQUERY} FROM projects p
-       WHERE p.featured = 1 AND p.status = 'published'
+       WHERE p.featured = TRUE AND p.status = 'published'
        ORDER BY p.sort_order ASC, p.id DESC LIMIT ?`,
       [limit]
     );
@@ -75,7 +75,7 @@ class ProjectModel extends BaseModel {
     const params = [];
 
     if (q) {
-      clauses.push(`(p.title LIKE ? OR p.summary LIKE ? OR p.tech_stack LIKE ?)`);
+      clauses.push(`(p.title LIKE ? OR p.summary LIKE ? OR p.tech_stack::text LIKE ?)`);
       params.push(`%${q}%`, `%${q}%`, `%${q}%`);
     }
     if (category) {

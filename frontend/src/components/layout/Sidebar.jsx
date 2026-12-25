@@ -5,6 +5,7 @@ import { LayoutDashboard, FolderKanban, Newspaper, Settings, LogOut, User, Award
 import { PortfolioAPI } from '@/services/api';
 
 const NAV = [
+  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/profile', label: 'Profile', icon: User },
   { href: '/admin/skills', label: 'Skills', icon: BarChart3 },
   { href: '/admin/experience', label: 'Experience', icon: Briefcase },
@@ -66,7 +67,7 @@ export default function Sidebar() {
         <div className="w-full flex items-center justify-between gap-2 md:block">
           <div className="flex items-center gap-2.5 px-2 pb-0 md:pb-6">
             <div className="w-8 h-8 rounded-xl bg-accent flex items-center justify-center shrink-0">
-              <LayoutDashboard size={16} className="text-accent-ink" />
+              <span className="font-semibold text-accent-ink">G</span>
             </div>
             <span className="font-display font-semibold">Admin Panel</span>
           </div>

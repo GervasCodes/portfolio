@@ -1,9 +1,15 @@
+import { useLayoutEffect } from 'react';
 import Sidebar from './Sidebar';
 
 /** Shared dashboard shell (Sidebar + content area) for every admin page except /admin/login. */
 export default function AdminShell({ title, description, children }) {
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-admin', '');
+    return () => document.documentElement.removeAttribute('data-admin');
+  }, []);
+
   return (
-    <div className="min-h-[100dvh] p-3 md:p-5 flex flex-col md:flex-row gap-5 items-start">
+    <div className="admin-spotlight min-h-[100dvh] p-3 md:p-5 flex flex-col md:flex-row gap-5 items-start">
       <Sidebar />
       <div className="flex-1 min-w-0 w-full">
         {(title || description) && (

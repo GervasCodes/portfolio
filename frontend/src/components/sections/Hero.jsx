@@ -21,6 +21,7 @@ export default function Hero({ profile, siteTitle }) {
 
   return (
     <section className="relative isolate overflow-hidden" aria-labelledby="hero-title">
+      <div className="glow-hero absolute inset-0 -z-10" aria-hidden="true" />
       <div
         className="container-page relative z-[2] grid gap-8 pb-12 lg:min-h-[min(calc(100svh-4rem),38rem)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-16"
         style={{ paddingTop: 'calc(var(--navbar-h) + 1.5rem)' }}
@@ -40,14 +41,14 @@ export default function Hero({ profile, siteTitle }) {
 
           <h1
             id="hero-title"
-            className="font-display text-display mt-4 text-balance break-words"
+            className="font-display mt-4 text-6xl text-balance break-words md:text-7xl"
           >
             {words.map((word, i) => {
               const last = i === words.length - 1;
               return (
                 <span key={`${word}-${i}`}>
                   <span className="word-mask">
-                    <span className="word-rise" style={{ animationDelay: `${i * STAGGER_MS}ms` }}>
+                    <span className={`word-rise ${last && words.length > 1 ? 'hero-accent pr-1' : ''}`} style={{ animationDelay: `${i * STAGGER_MS}ms` }}>
                       {word}
                     </span>
                   </span>
@@ -79,17 +80,11 @@ export default function Hero({ profile, siteTitle }) {
             </Button>
           </div>
 
-          {years > 0 && (
-            <p className="mt-6 text-sm text-muted">
-              <span className="font-display text-2xl text-ink">{years}</span>{' '}
-              {years === 1 ? 'year' : 'years'} building for the web
-            </p>
-          )}
         </div>
 
         <div className="mx-auto w-full max-w-[14rem] sm:max-w-[16rem] lg:col-span-4 lg:max-w-[18rem] lg:justify-self-end">
           <figure className="relative m-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface-2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-3xl border border-accent/30 bg-surface-2 shadow-glow">
               {profile?.avatar_url ? (
                 <>
                   <img
@@ -114,6 +109,12 @@ export default function Hero({ profile, siteTitle }) {
                 </>
               )}
             </div>
+            {years > 0 && (
+              <figcaption className="surface absolute -bottom-4 -left-4 rounded-2xl px-4 py-3 shadow-lift">
+                <span className="block font-display text-3xl font-semibold">{years}+</span>
+                <span className="text-xs text-muted">{years === 1 ? 'year' : 'years'} building for the web</span>
+              </figcaption>
+            )}
           </figure>
         </div>
       </div>

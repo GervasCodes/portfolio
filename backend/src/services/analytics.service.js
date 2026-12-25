@@ -16,20 +16,20 @@ class AnalyticsService {
   async getSummary({ days = 30 } = {}) {
     const totals = await db.query(
       `SELECT COUNT(*) AS total_visits, COUNT(DISTINCT ip_address) AS unique_visitors
-       FROM analytics_visits WHERE visited_at >= (NOW() - INTERVAL ? DAY)`,
+       FROM analytics_visits WHERE visited_at >= (NOW() - (? * INTERVAL '1 day'))`,
       [days]
     );
 
     const topPages = await db.query(
       `SELECT path, COUNT(*) AS visits FROM analytics_visits
-       WHERE visited_at >= (NOW() - INTERVAL ? DAY)
+       WHERE visited_at >= (NOW() - (? * INTERVAL '1 day'))
        GROUP BY path ORDER BY visits DESC LIMIT 10`,
       [days]
     );
 
     const dailyTrend = await db.query(
       `SELECT DATE(visited_at) AS date, COUNT(*) AS visits FROM analytics_visits
-       WHERE visited_at >= (NOW() - INTERVAL ? DAY)
+       WHERE visited_at >= (NOW() - (? * INTERVAL '1 day'))
        GROUP BY DATE(visited_at) ORDER BY date ASC`,
       [days]
     );

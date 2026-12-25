@@ -117,7 +117,7 @@ The system should be designed so that new modules and integrations can be introd
 
 ## Database
 
-* MySQL (Aiven)
+* PostgreSQL (Aiven)
 
 ## Storage
 
@@ -133,7 +133,7 @@ The system should be designed so that new modules and integrations can be introd
 
 ## Phase 1 — Foundation
 
-Project architecture, environment setup, Aiven MySQL, Supabase Storage, Render deployment, coding standards, and documentation.
+Project architecture, environment setup, Aiven PostgreSQL, Supabase Storage, Render deployment, coding standards, and documentation.
 
 ## Phase 2 — Backend
 

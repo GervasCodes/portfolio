@@ -6,7 +6,7 @@
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0B0B0F" />
+    <meta name="theme-color" content="#0D0808" />
     <meta name="color-scheme" content="dark light" />
     <!--
       No-flash theme: runs before first paint. Uses the saved choice
@@ -19,13 +19,13 @@
         try {
           var s = localStorage.getItem('theme');
           t = s === 'light' || s === 'dark' ? s
-            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            : 'dark';
           if (navigator.connection && navigator.connection.saveData) d.setAttribute('data-save-data', '1');
         } catch (e) {}
         d.setAttribute('data-theme', t);
         d.style.colorScheme = t;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', t === 'light' ? '#F6F3EC' : '#0B0B0F');
+        if (m) m.setAttribute('content', t === 'light' ? '#F6F3EC' : '#0D0808');
       })();
     </script>
     <script>

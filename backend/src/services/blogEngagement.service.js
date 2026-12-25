@@ -91,7 +91,7 @@ class BlogEngagementService {
     }
     await db.query(
       `INSERT INTO blog_reactions (blog_id, viewer_key, reaction) VALUES (?, ?, ?)
-       ON DUPLICATE KEY UPDATE reaction = VALUES(reaction), created_at = CURRENT_TIMESTAMP`,
+       ON CONFLICT (blog_id, viewer_key) DO UPDATE SET reaction = EXCLUDED.reaction, created_at = CURRENT_TIMESTAMP`,
       [blogId, viewerKey, reaction]
     );
     return this.getReactions(blogId, viewerKey);

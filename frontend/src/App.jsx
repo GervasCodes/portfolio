@@ -35,6 +35,7 @@ const StyleguidePage = import.meta.env.DEV
   : null;
 
 const AdminLoginPage = lazyWithRetry(() => import('@/pages/admin/AdminLoginPage'));
+const AdminDashboardPage = lazyWithRetry(() => import('@/pages/admin/AdminDashboardPage'));
 const AdminProfilePage = lazyWithRetry(() => import('@/pages/admin/AdminProfilePage'));
 const AdminSkillsPage = lazyWithRetry(() => import('@/pages/admin/AdminSkillsPage'));
 const AdminExperiencePage = lazyWithRetry(() => import('@/pages/admin/AdminExperiencePage'));
@@ -91,6 +92,7 @@ export default function App() {
               <Route path="/newsletter/unsubscribe" element={<NewsletterStatusPage />} />
 
               <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/admin/profile" element={<AdminProfilePage />} />
               <Route path="/admin/skills" element={<AdminSkillsPage />} />
               <Route path="/admin/experience" element={<AdminExperiencePage />} />

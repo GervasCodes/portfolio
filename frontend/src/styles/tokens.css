@@ -18,17 +18,17 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: 11 11 15;            /* #0B0B0F */
-  --surface: 21 21 27;       /* #15151B */
-  --surface-2: 28 28 36;     /* #1C1C24 */
+  --bg: 13 8 8;
+  --surface: 24 14 13;
+  --surface-2: 36 21 19;
   --line: 255 255 255;       /* hairline colour ...            */
   --line-alpha: 0.09;        /* ... at 9% (decorative only)    */
   --control: 125 122 115;    /* #7D7A73 form-control borders (non-text 3:1) */
-  --text: 245 243 238;       /* #F5F3EE */
-  --muted: 166 163 155;      /* #A6A39B */
-  --accent: 255 106 61;      /* #FF6A3D */
-  --accent-ink: 11 11 15;    /* text on accent fills */
-  --accent-2: 255 181 71;    /* #FFB547 amber: gradient partner, never text on its own */
+  --text: 248 242 238;
+  --muted: 182 165 158;
+  --accent: 255 82 45;
+  --accent-ink: 13 8 8;    /* text on accent fills */
+  --accent-2: 255 140 90;    /* warm coral: gradient partner, never text on its own */
   --danger: 255 122 106;     /* #FF7A6A */
   --success: 94 211 140;     /* #5ED38C */
   --warning: 245 183 66;     /* #F5B742 */
@@ -83,17 +83,46 @@
   --tint-alpha: 0;           /* light: accent text is 4.67:1 on bg, so no tint fits under it; Tags are outline-only */
 }
 
+/* Admin dashboard: navy + electric blue (set by AdminShell on <html>). */
+html[data-admin] {
+  --bg: 6 11 24;
+  --surface: 12 20 40;
+  --surface-2: 18 29 56;
+  --line: 120 160 255;
+  --line-alpha: 0.16;
+  --control: 104 124 170;
+  --text: 236 242 255;
+  --muted: 148 164 198;
+  --accent: 56 150 255;
+  --accent-ink: 4 10 22;
+  --accent-2: 34 211 238;
+}
+html[data-admin][data-theme='light'] {
+  --bg: 242 245 252;
+  --surface: 255 255 255;
+  --surface-2: 234 239 250;
+  --line: 20 40 90;
+  --line-alpha: 0.13;
+  --control: 110 122 150;
+  --text: 12 20 40;
+  --muted: 75 88 120;
+  --accent: 24 92 210;
+  --accent-ink: 255 255 255;
+  --accent-2: 8 120 150;
+}
+
 /* Theme-independent tokens ------------------------------------------------ */
 :root {
   --font-display: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Radius scale: 6 / 10 / 14 / 18 + full (tighter = more "official site") */
   --radius-1: 6px;    /* tags, code, small chips            */
-  --radius-2: 10px;   /* inputs, small cards, menus         */
-  --radius-3: 14px;   /* cards, panels                      */
-  --radius-4: 18px;   /* hero panels, bento tiles, media    */
+  --radius-2: 12px;   /* inputs, small cards, menus         */
+  --radius-3: 18px;   /* cards, panels                      */
+  --radius-4: 24px;   /* hero panels, bento tiles, media    */
 
   /* Accent glow for hover / focus (theme-aware through --accent) */
   --glow: 0 0 0 1px rgb(var(--accent) / 0.55), 0 10px 48px -10px rgb(var(--accent) / 0.5);

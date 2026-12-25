@@ -15,10 +15,10 @@ class ProjectMediaModel extends BaseModel {
 
   async nextSortOrder(projectId) {
     const rows = await db.query(
-      `SELECT COALESCE(MAX(sort_order), -1) AS maxOrder FROM project_media WHERE project_id = ?`,
+      `SELECT COALESCE(MAX(sort_order), -1) AS max_order FROM project_media WHERE project_id = ?`,
       [projectId]
     );
-    return (rows[0]?.maxOrder ?? -1) + 1;
+    return (rows[0]?.max_order ?? -1) + 1;
   }
 
   /**

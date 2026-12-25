@@ -142,14 +142,14 @@ class NewsletterService {
   async getSignupSummary({ days = 30 } = {}) {
     const totals = await db.query(
       `SELECT COUNT(*) AS total_subscribers,
-              SUM(status = 'confirmed') AS confirmed_subscribers,
-              SUM(status = 'pending') AS pending_subscribers,
-              SUM(status = 'unsubscribed') AS unsubscribed_subscribers
+              COUNT(*) FILTER (WHERE status = 'confirmed') AS confirmed_subscribers,
+              COUNT(*) FILTER (WHERE status = 'pending') AS pending_subscribers,
+              COUNT(*) FILTER (WHERE status = 'unsubscribed') AS unsubscribed_subscribers
        FROM newsletter_subscribers`
     );
     const dailyTrend = await db.query(
       `SELECT DATE(created_at) AS date, COUNT(*) AS signups FROM newsletter_subscribers
-       WHERE created_at >= (NOW() - INTERVAL ? DAY)
+       WHERE created_at >= (NOW() - (? * INTERVAL '1 day'))
        GROUP BY DATE(created_at) ORDER BY date ASC`,
       [days]
     );

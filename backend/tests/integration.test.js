@@ -1,12 +1,12 @@
 /**
- * Integration tests against a REAL MySQL database.
+ * Integration tests against a REAL PostgreSQL database.
  *
  * These are skipped automatically unless INTEGRATION_TEST_DB=1 is set,
  * since they need actual DB_* env vars pointing at a throwaway database
  * (never run this against production data — it inserts and deletes rows).
  *
  * Local setup:
- *   mysql -u root -e "CREATE DATABASE portfolio_test;"
+ *   createdb portfolio_test
  *   DB_NAME=portfolio_test npm run migrate
  *   INTEGRATION_TEST_DB=1 DB_NAME=portfolio_test npm test
  */
@@ -55,10 +55,10 @@ describe('Project + Blog services against a real database', async (t) => {
     });
     createdBlogId = post.id;
 
-    const viewed = await blogService.getBySlugAndTrackView(post.slug);
-    assert.equal(viewed.views, 0); // value read before the increment applies
-    const viewedAgain = await blogService.getBySlugAndTrackView(post.slug);
-    assert.equal(viewedAgain.views, 1);
+    const viewed = await blogService.getBySlugAndTrackView(post.slug, { viewerKey: 'test-visitor' });
+    assert.equal(viewed.views, 1);
+    const viewedAgain = await blogService.getBySlugAndTrackView(post.slug, { viewerKey: 'test-visitor' });
+    assert.equal(viewedAgain.views, 1); // same visitor is not counted twice
   });
 
   await t.test('cleanup', async () => {

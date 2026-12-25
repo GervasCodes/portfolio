@@ -419,3 +419,18 @@ label > input[type='file'].hidden { position: absolute; width: 1px; height: 1px;
   .resume-print-area h2 { break-after: avoid; page-break-after: avoid; }
   .resume-print-area a { color: rgb(var(--text)); text-decoration: none; }
 }
+
+/* ---- Agency-style hero ------------------------------------------------- */
+.hero-accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: rgb(var(--accent)); }
+.glow-hero {
+  background:
+    radial-gradient(60% 75% at 78% 42%, rgb(var(--accent) / 0.34), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgb(var(--accent) / 0.14), transparent 70%);
+}
+html:not([data-admin]) .btn-primary { border-radius: 999px; }
+
+/* ---- Admin dashboard glow ---------------------------------------------- */
+html[data-admin] .surface, html[data-admin] .card { box-shadow: inset 0 1px 0 rgb(var(--accent) / 0.12); }
+html[data-admin] .admin-spotlight {
+  background: radial-gradient(60% 50% at 100% 0%, rgb(var(--accent) / 0.14), transparent 70%);
+}

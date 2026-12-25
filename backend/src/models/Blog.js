@@ -53,13 +53,13 @@ class BlogModel extends BaseModel {
     const clauses = [`status = 'published'`];
     const params = [];
     if (tag) {
-      clauses.push(`tags LIKE ?`);
+      clauses.push(`tags::text LIKE ?`);
       params.push(`%"${tag}"%`);
     }
     // Simple LIKE-based search across title/excerpt/tags — same shape as
     // ProjectModel#search, used by the combined /api/search endpoint.
     if (q) {
-      clauses.push(`(title LIKE ? OR excerpt LIKE ? OR tags LIKE ?)`);
+      clauses.push(`(title LIKE ? OR excerpt LIKE ? OR tags::text LIKE ?)`);
       params.push(`%${q}%`, `%${q}%`, `%${q}%`);
     }
     const offset = (page - 1) * limit;

@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
       window.localStorage.setItem('portfolio_token', data.token);
       if (data?.csrfToken) window.localStorage.setItem('portfolio_csrf', data.csrfToken);
     }
-    navigate('/admin/profile');
+    navigate('/admin');
   };
 
   const handleSubmit = async (e) => {

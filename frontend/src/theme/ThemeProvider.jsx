@@ -13,8 +13,7 @@ const META_COLOR = { dark: '#0B0B0F', light: '#F6F3EC' }; // mirrors --bg in tok
 
 const ThemeContext = createContext(null);
 
-const systemTheme = () =>
-  window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+const systemTheme = () => 'dark'; // dark-first; light only when chosen with the toggle
 
 function readPreference() {
   try {
@@ -42,7 +41,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-color-scheme: light)');
     if (!mq) return undefined;
-    const onChange = () => setSystemValue(mq.matches ? 'light' : 'dark');
+    const onChange = () => setSystemValue(systemTheme());
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
