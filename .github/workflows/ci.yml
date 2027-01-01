@@ -32,7 +32,7 @@ jobs:
         run: npm run lint
 
       - name: Build
-        run: npm run build
+        run: npm run build && npm run build:admin
         env:
           # Placeholder values so the build succeeds without real secrets —
           # this job only verifies the build compiles, it doesn't deploy.

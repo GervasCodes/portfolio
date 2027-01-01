@@ -1,9 +1,7 @@
 import { Suspense, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import SkipToContent from './SkipToContent';
-import ScrollProgress from './ScrollProgress';
 import { CommandPaletteProvider, useCommandPalette } from '@/hooks/useCommandPalette';
 import { lazyWithRetry } from '@/utils/lazyWithRetry';
 
@@ -22,28 +20,11 @@ function PaletteHost() {
   );
 }
 
-/**
- * The public chrome (floating navbar, scroll progress, footer, command
- * palette) doesn't belong on admin screens, which have their own
- * Sidebar-driven layout, so this wrapper hides it there.
- */
+/** Public website chrome: header, footer and command palette. The admin console is a separate app. */
 export default function SiteChrome({ children }) {
-  const { pathname } = useLocation();
-  const isAdmin = pathname?.startsWith('/admin');
-
-  if (isAdmin) {
-    return (
-      <>
-        <SkipToContent />
-        <main id="main-content" tabIndex={-1} className="min-h-screen bg-background focus:outline-none">{children}</main>
-      </>
-    );
-  }
-
   return (
     <CommandPaletteProvider>
       <SkipToContent />
-      <ScrollProgress />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">{children}</main>
       <Footer />

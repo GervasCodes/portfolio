@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Lock, Mail, LogIn, ShieldCheck, ArrowLeft } from 'lucide-react';
 import Button from '@/components/ui/Buttons';
 import { PortfolioAPI } from '@/services/api';
@@ -23,7 +22,7 @@ export default function AdminLoginPage() {
       window.localStorage.setItem('portfolio_token', data.token);
       if (data?.csrfToken) window.localStorage.setItem('portfolio_csrf', data.csrfToken);
     }
-    navigate('/admin');
+    navigate('/');
   };
 
   const handleSubmit = async (e) => {
@@ -59,19 +58,11 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="card p-8 w-full max-w-md"
-      >
+      <div className="card w-full max-w-md !border-t-4 !border-t-accent p-8">
         {!mfaToken ? (
           <>
-            <div className="text-center mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-accent mx-auto mb-4 flex items-center justify-center">
-                <Lock size={20} className="text-accent-ink" />
-              </div>
-              <h1 className="font-display text-2xl font-bold">Admin Login</h1>
+            <div className="mb-6">
+              <h1 className="font-display text-xl font-semibold">Administrator sign in</h1>
               <p className="text-sm text-muted mt-2">Sign in to manage your portfolio content.</p>
             </div>
 
@@ -114,11 +105,8 @@ export default function AdminLoginPage() {
           </>
         ) : (
           <>
-            <div className="text-center mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-accent mx-auto mb-4 flex items-center justify-center">
-                <ShieldCheck size={20} className="text-accent-ink" />
-              </div>
-              <h1 className="font-display text-2xl font-bold">Two-Factor Authentication</h1>
+            <div className="mb-6">
+              <h1 className="font-display text-xl font-semibold">Two-Factor Authentication</h1>
               <p className="text-sm text-muted mt-2">Enter the 6-digit code from your authenticator app.</p>
             </div>
 
@@ -153,7 +141,7 @@ export default function AdminLoginPage() {
             </form>
           </>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

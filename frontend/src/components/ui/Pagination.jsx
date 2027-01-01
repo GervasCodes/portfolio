@@ -34,7 +34,7 @@ export default function Pagination({ basePath, page, limit, total, extraParams =
         to={buildHref(Math.max(page - 1, 1))}
         aria-disabled={page <= 1}
         aria-label="Previous page"
-        className={`surface w-11 h-11 rounded-full flex items-center justify-center ${page <= 1 ? 'opacity-30 pointer-events-none' : 'surface-hover'}`}
+        className={`surface w-11 h-11 rounded-md flex items-center justify-center ${page <= 1 ? 'opacity-30 pointer-events-none' : 'surface-hover'}`}
       >
         <ChevronLeft size={16} aria-hidden="true" />
       </Link>
@@ -45,7 +45,7 @@ export default function Pagination({ basePath, page, limit, total, extraParams =
             key={p}
             to={buildHref(p)}
             aria-current={p === page ? 'page' : undefined}
-            className={`w-11 h-11 rounded-full flex items-center justify-center text-sm transition-colors ${
+            className={`w-11 h-11 rounded-md flex items-center justify-center text-sm transition-colors ${
               p === page ? 'bg-accent text-accent-ink' : 'surface surface-hover text-muted'
             }`}
           >
@@ -62,7 +62,7 @@ export default function Pagination({ basePath, page, limit, total, extraParams =
         to={buildHref(Math.min(page + 1, totalPages))}
         aria-disabled={page >= totalPages}
         aria-label="Next page"
-        className={`surface w-11 h-11 rounded-full flex items-center justify-center ${page >= totalPages ? 'opacity-30 pointer-events-none' : 'surface-hover'}`}
+        className={`surface w-11 h-11 rounded-md flex items-center justify-center ${page >= totalPages ? 'opacity-30 pointer-events-none' : 'surface-hover'}`}
       >
         <ChevronRight size={16} aria-hidden="true" />
       </Link>

@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useDialog } from '@/hooks/useDialog';
 
 const NAV =
-  'absolute top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full ' +
+  'absolute top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md ' +
   'bg-scrim/50 text-on-scrim transition-colors duration-fast hover:bg-scrim/70';
 
 /**
@@ -55,7 +55,7 @@ export default function Lightbox({ items, index, onClose, onIndex, label = 'Proj
             type="button"
             onClick={onClose}
             aria-label="Close gallery"
-            className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-scrim/50 text-on-scrim transition-colors duration-fast hover:bg-scrim/70 sm:right-6 sm:top-6"
+            className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md bg-scrim/50 text-on-scrim transition-colors duration-fast hover:bg-scrim/70 sm:right-6 sm:top-6"
           >
             <X size={20} aria-hidden="true" />
           </button>

@@ -4,14 +4,14 @@ import { Loader2 } from 'lucide-react';
 import { useMagnetic } from '@/hooks/usePointerEffects';
 
 // Variants: primary (accent, gradient glow on hover) / secondary (outlined) /
-// ghost / danger. Pill-shaped, >= 44px tall on touch, focus ring comes from the
+// ghost / danger. Small radius, >= 44px tall on touch, focus ring comes from the
 // global :focus-visible rule. `magnetic` (default on for primary + secondary)
 // makes the button drift toward a fine pointer; it is a no-op on touch and
 // for reduced motion.
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium select-none whitespace-nowrap ' +
-  'transition-[background-color,border-color,color,box-shadow,transform] duration-base ease-standard ' +
-  'active:scale-[0.98] [@media(pointer:coarse)]:min-h-11 ' +
+  'inline-flex items-center justify-center gap-2 rounded-md font-medium select-none whitespace-nowrap ' +
+  'transition-colors duration-fast ' +
+  '[@media(pointer:coarse)]:min-h-11 ' +
   'disabled:opacity-50 disabled:pointer-events-none aria-disabled:opacity-50 aria-disabled:pointer-events-none';
 
 const VARIANTS = {
@@ -85,7 +85,7 @@ export function IconButton({ icon, onClick, label, className = '', ...rest }) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`surface surface-hover w-11 h-11 rounded-full inline-flex items-center justify-center text-muted hover:text-ink hover:border-control ${className}`}
+      className={`surface surface-hover w-11 h-11 rounded-md inline-flex items-center justify-center text-muted hover:text-ink hover:border-control ${className}`}
       {...rest}
     >
       {icon}

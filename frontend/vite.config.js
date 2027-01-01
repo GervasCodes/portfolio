@@ -8,7 +8,11 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const backendUrl = env.VITE_API_URL || 'http://localhost:5222';
 
+  // `--mode admin` builds the admin console (admin/) as its own site in dist-admin/.
+  const isAdmin = mode === 'admin';
+
   return {
+    ...(isAdmin && { root: 'admin', envDir: __dirname }),
     plugins: [
       react(),
       // Opt-in bundle composition report: run `ANALYZE=true npm run build`
@@ -40,7 +44,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      outDir: 'dist',
+      outDir: isAdmin ? path.resolve(__dirname, 'dist-admin') : 'dist',
+      emptyOutDir: true,
       rollupOptions: {
         output: {
           // Split heavy, infrequently-changing vendor libs into their own
@@ -49,7 +54,7 @@ export default defineConfig(({ mode }) => {
           // route-level lazy-loading this keeps any single chunk well
           // under the 500kB warning threshold and lets browsers cache
           // each vendor bundle independently of app code changes.
-          manualChunks: {
+          manualChunks: isAdmin ? undefined : {
             'vendor-react': ['react', 'react-dom', 'react-router-dom'],
             'vendor-motion': ['framer-motion'],
             'vendor-markdown': ['react-markdown', 'remark-gfm'],

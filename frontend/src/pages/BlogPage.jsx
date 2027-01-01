@@ -61,7 +61,7 @@ export default function BlogPage() {
           <p className="-mt-6 mb-10">
             <Link
               to="/blog"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink"
             >
               <X size={14} aria-hidden="true" /> Clear filter
             </Link>

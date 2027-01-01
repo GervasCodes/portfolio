@@ -3,7 +3,7 @@ import { LayoutGrid, List, Search, X } from 'lucide-react';
 import Button from '@/components/ui/Buttons';
 
 const CHIP =
-  'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs ' +
+  'inline-flex items-center gap-1.5 rounded-md border px-3.5 py-1.5 text-xs ' +
   'transition-colors duration-fast [@media(pointer:coarse)]:min-h-11 ';
 const CHIP_OFF = 'border-line text-muted hover:border-control hover:text-ink';
 const CHIP_ON = 'border-accent bg-accent text-accent-ink';
@@ -44,11 +44,11 @@ export default function ProjectFilters({
             onChange={(e) => onQ(e.target.value)}
             placeholder="Search projects"
             autoComplete="off"
-            className="input-field w-full !rounded-full !pl-10"
+            className="input-field w-full !rounded-md !pl-10"
           />
         </div>
 
-        <div role="group" aria-label="Layout" className="ml-auto inline-flex rounded-full border border-line p-1">
+        <div role="group" aria-label="Layout" className="ml-auto inline-flex rounded-md border border-line p-1">
           {[
             { id: 'grid', label: 'Grid', Icon: LayoutGrid },
             { id: 'list', label: 'List', Icon: List },
@@ -58,7 +58,7 @@ export default function ProjectFilters({
               type="button"
               aria-pressed={view === id}
               onClick={() => onView(id)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm transition-colors duration-fast [@media(pointer:coarse)]:min-h-11 ${view === id ? 'bg-ink/10 text-ink' : 'text-muted hover:text-ink'}`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-sm transition-colors duration-fast [@media(pointer:coarse)]:min-h-11 ${view === id ? 'bg-ink/10 text-ink' : 'text-muted hover:text-ink'}`}
             >
               <Icon size={16} aria-hidden="true" /> {label}
             </button>

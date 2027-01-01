@@ -158,7 +158,7 @@ export default function CommandPalette() {
       });
       actions.push({
         id: 'act-start',
-        label: 'Start a project (send an email)',
+        label: 'Send an email',
         hint: 'Email',
         icon: Mail,
         run: () => { closePalette(); window.location.href = `mailto:${profile.email}`; },

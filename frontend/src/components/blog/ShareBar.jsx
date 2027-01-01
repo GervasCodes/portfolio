@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Link2, Share2 } from 'lucide-react';
 import { shareLinks } from '@/utils/blogContent';
 
-const BTN = 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink';
+const BTN = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink';
 
 /** Copy link, the device's native share sheet when there is one, and plain share links. */
 export default function ShareBar({ url, title }) {

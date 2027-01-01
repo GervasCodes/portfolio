@@ -27,7 +27,7 @@ const STATUS_STYLES = {
 function StatusPill({ status }) {
   const { cls, Icon } = STATUS_STYLES[status] || STATUS_STYLES.unsubscribed;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border whitespace-nowrap ${cls}`}>
+    <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md border whitespace-nowrap ${cls}`}>
       <Icon size={12} className="shrink-0" />
       {status}
     </span>

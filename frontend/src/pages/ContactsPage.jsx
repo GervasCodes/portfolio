@@ -23,7 +23,7 @@ export default function ContactsPage() {
     <div className="pb-24" style={{ paddingTop: 'calc(var(--navbar-h) + 3rem)' }}>
       <Seo
         title={buildTitle('Contact', settings, profile?.full_name)}
-        description="Start a project or just say hello. Send a message, email or WhatsApp."
+        description="Get in touch. Send a message, email or WhatsApp."
         path="/contact"
         siteName={settings?.site_title || profile?.full_name}
       />

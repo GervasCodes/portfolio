@@ -148,7 +148,7 @@ export default function SearchPage() {
                 type="button"
                 onClick={clear}
                 aria-label="Clear search"
-                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-muted transition-colors duration-fast hover:text-ink"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -164,7 +164,7 @@ export default function SearchPage() {
               type="button"
               aria-pressed={type === t.value}
               onClick={() => handleTypeChange(t.value)}
-              className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition-colors duration-fast ${
+              className={`inline-flex min-h-11 items-center rounded-md border px-5 text-sm transition-colors duration-fast ${
                 type === t.value
                   ? 'border-accent bg-accent text-accent-ink'
                   : 'border-line text-muted hover:border-control hover:text-ink'

@@ -25,6 +25,29 @@ services:
         name: Cache-Control
         value: public, max-age=31536000, immutable
 
+  # Admin console: a separate static site built from the same folder.
+  # Set VITE_API_URL and VITE_SITE_URL on it, and add its URL to the API's CLIENT_URLS.
+  - type: web
+    name: gervasportfolio-admin
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build:admin
+    staticPublishPath: ./dist-admin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
+
   - type: web
     name: gervasportfolio-api
     runtime: node

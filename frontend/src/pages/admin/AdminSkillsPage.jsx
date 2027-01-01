@@ -118,9 +118,9 @@ export default function AdminSkillsPage() {
                       <span className="text-ink/80 truncate">{skill.name}</span>
                       <span className="text-muted">{skill.proficiency ?? 0}%</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-ink/5 overflow-hidden">
+                    <div className="h-1.5 rounded-md bg-ink/5 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-accent"
+                        className="h-full rounded-md bg-accent"
                         style={{ width: `${skill.proficiency ?? 0}%` }}
                       />
                     </div>

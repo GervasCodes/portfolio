@@ -74,7 +74,7 @@ export default function About({ profile, jump = [] }) {
               size="lg"
               icon={<ArrowRight size={18} aria-hidden="true" />}
             >
-              Start a project
+              Contact me
             </Button>
             {hasResumeFile ? (
               <Button href={profile.resume_url} variant="secondary" size="lg" icon={<Download size={16} aria-hidden="true" />}>
@@ -97,7 +97,7 @@ export default function About({ profile, jump = [] }) {
                   <li key={j.id}>
                     <a
                       href={`#${j.id}`}
-                      className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink"
+                      className="inline-flex min-h-11 items-center rounded-md border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink"
                     >
                       {j.label}
                     </a>

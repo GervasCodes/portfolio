@@ -117,7 +117,7 @@ export default function CertificatesAchievements({ certificates = [], achievemen
                               className="h-full w-full object-cover transition-transform duration-slow ease-standard group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                             />
                             {images.length > 1 && (
-                              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-scrim/70 px-3 py-1 text-xs text-on-scrim">
+                              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md bg-scrim/70 px-3 py-1 text-xs text-on-scrim">
                                 <Images size={14} aria-hidden="true" /> {images.length} photos
                               </span>
                             )}

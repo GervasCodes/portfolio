@@ -52,7 +52,7 @@ export default function ReactionBar({ slug }) {
           disabled={busy}
           aria-label={`${label}, ${counts[id] ?? 0} so far`}
           aria-pressed={mine === id}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-fast disabled:opacity-60 ${
+          className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm transition-colors duration-fast disabled:opacity-60 ${
             mine === id
               ? 'border-accent bg-accent/15 text-accent'
               : 'border-line text-muted hover:border-control hover:text-ink'

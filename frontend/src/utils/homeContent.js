@@ -17,23 +17,6 @@ export function formatYear(value) {
   return Number.isNaN(d.getTime()) ? '' : String(d.getFullYear());
 }
 
-/** Skills API returns { [category]: Skill[] }. Flatten to one list of names (unique, in order). */
-export function flattenSkills(grouped) {
-  if (!grouped || typeof grouped !== 'object') return [];
-  const seen = new Set();
-  const out = [];
-  Object.values(grouped).forEach((list) => {
-    (Array.isArray(list) ? list : []).forEach((s) => {
-      const name = s?.name?.trim();
-      if (name && !seen.has(name.toLowerCase())) {
-        seen.add(name.toLowerCase());
-        out.push(name);
-      }
-    });
-  });
-  return out;
-}
-
 /** The `n` categories with the most skills: [{ name, skills: string[] }]. */
 export function topCategories(grouped, n = 3) {
   if (!grouped || typeof grouped !== 'object') return [];
@@ -62,15 +45,6 @@ export function getProcessSteps(settings) {
     if (title) steps.push({ title, text });
   }
   return steps;
-}
-
-/** True when an admin session token is present (used to show owner-only setup hints). */
-export function hasAdminSession() {
-  try {
-    return Boolean(window.localStorage.getItem('portfolio_token'));
-  } catch {
-    return false;
-  }
 }
 
 /** Work entries, current role first, then newest start date. */

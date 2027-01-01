@@ -9,7 +9,7 @@
 //      (+ functional spinner / skeleton / marquee).
 //   4. One accent hue only: no Tailwind palette colours, no hard-coded colours
 //      outside src/styles/tokens.css, and the accent tokens must stay in the
-//      orange-amber hue band.
+//      blue hue band.
 //   5. Glass only on the navbar and the command palette.
 //   6. Motion stays within 150-600 ms.
 //   7. WCAG 2.2 contrast for every text/background pair, recomputed from tokens.css.
@@ -198,7 +198,7 @@ for (const [name, t] of [['dark', dark], ['light', light]]) {
 for (const [name, t] of [['dark', dark], ['light', light]]) {
   for (const k of ['accent', 'accent-2']) {
     const h = hue(chan(t[k]));
-    if (h < 5 || h > 45) fail(TOKENS, 0, `${name}: --${k} hue ${h.toFixed(0)} deg is outside the single orange-amber accent band (5-45)`);
+    if (h < 200 || h > 230) fail(TOKENS, 0, `${name}: --${k} hue ${h.toFixed(0)} deg is outside the single blue accent band (200-230)`);
   }
 }
 // No extra colour tokens may appear unnoticed.

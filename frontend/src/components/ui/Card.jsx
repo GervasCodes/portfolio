@@ -9,7 +9,7 @@ import { useSpotlight } from '@/hooks/usePointerEffects';
  * `as` may be a tag name or a component that forwards its ref (e.g. react-router Link).
  */
 const Card = forwardRef(function Card(
-  { as: Tag = 'div', interactive = false, spotlight = true, raised = false, className = '', children, ...rest },
+  { as: Tag = 'div', interactive = false, spotlight = false, raised = false, className = '', children, ...rest },
   forwardedRef
 ) {
   const innerRef = useRef(null);

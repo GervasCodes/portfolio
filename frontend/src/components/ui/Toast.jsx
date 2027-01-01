@@ -54,7 +54,7 @@ export function ToastProvider({ children }) {
             className={`bg-surface-2 border-l-4 border border-line ${TONE_CLASS[t.tone]} rounded-2xl shadow-overlay px-4 py-3 flex items-start gap-3 text-sm animate-fade-in`}
           >
             <p className="flex-1">{t.message}</p>
-            <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss notification" className="-m-2 w-11 h-11 inline-flex items-center justify-center rounded-full text-muted hover:text-ink">
+            <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss notification" className="-m-2 w-11 h-11 inline-flex items-center justify-center rounded-md text-muted hover:text-ink">
               <X size={16} aria-hidden="true" />
             </button>
           </div>

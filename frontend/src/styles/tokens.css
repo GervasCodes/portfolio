@@ -1,5 +1,5 @@
 /*
- * Design tokens — v2 "editorial-tech, dark-first".
+ * Design tokens — v3 "official": navy and blue, flat, small radii.
  *
  * Colours are space-separated RGB channels so Tailwind can apply opacity
  * (`text-ink/70`, `bg-accent/10`). THIS FILE IS THE ONLY PLACE colours may
@@ -18,17 +18,17 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: 13 8 8;
-  --surface: 24 14 13;
-  --surface-2: 36 21 19;
-  --line: 255 255 255;       /* hairline colour ...            */
-  --line-alpha: 0.09;        /* ... at 9% (decorative only)    */
-  --control: 125 122 115;    /* #7D7A73 form-control borders (non-text 3:1) */
-  --text: 248 242 238;
-  --muted: 182 165 158;
-  --accent: 255 82 45;
-  --accent-ink: 13 8 8;    /* text on accent fills */
-  --accent-2: 255 140 90;    /* warm coral: gradient partner, never text on its own */
+  --bg: 6 11 24;
+  --surface: 12 20 40;
+  --surface-2: 18 29 56;
+  --line: 120 160 255;
+  --line-alpha: 0.16;
+  --control: 104 124 170;
+  --text: 236 242 255;
+  --muted: 148 164 198;
+  --accent: 56 150 255;
+  --accent-ink: 4 10 22;
+  --accent-2: 110 180 255;
   --danger: 255 122 106;     /* #FF7A6A */
   --success: 94 211 140;     /* #5ED38C */
   --warning: 245 183 66;     /* #F5B742 */
@@ -53,17 +53,17 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  --bg: 246 243 236;         /* #F6F3EC */
-  --surface: 255 255 255;    /* #FFFFFF */
-  --surface-2: 244 240 232;  /* #F4F0E8 */
-  --line: 20 19 15;
-  --line-alpha: 0.12;
-  --control: 128 125 117;    /* #807D75 */
-  --text: 20 19 15;          /* #14130F */
-  --muted: 92 89 81;         /* #5C5951 */
-  --accent: 194 65 12;       /* #C2410C */
+  --bg: 242 245 252;
+  --surface: 255 255 255;
+  --surface-2: 234 239 250;
+  --line: 20 40 90;
+  --line-alpha: 0.13;
+  --control: 110 122 150;
+  --text: 12 20 40;
+  --muted: 75 88 120;
+  --accent: 24 92 210;
   --accent-ink: 255 255 255;
-  --accent-2: 180 83 9;      /* #B45309 deeper amber so white text stays AA on the hover gradient */
+  --accent-2: 18 72 170;
   --danger: 180 35 24;       /* #B42318 */
   --success: 21 112 57;      /* #157039 */
   --warning: 138 90 0;       /* #8A5A00 */
@@ -83,34 +83,6 @@
   --tint-alpha: 0;           /* light: accent text is 4.67:1 on bg, so no tint fits under it; Tags are outline-only */
 }
 
-/* Admin dashboard: navy + electric blue (set by AdminShell on <html>). */
-html[data-admin] {
-  --bg: 6 11 24;
-  --surface: 12 20 40;
-  --surface-2: 18 29 56;
-  --line: 120 160 255;
-  --line-alpha: 0.16;
-  --control: 104 124 170;
-  --text: 236 242 255;
-  --muted: 148 164 198;
-  --accent: 56 150 255;
-  --accent-ink: 4 10 22;
-  --accent-2: 34 211 238;
-}
-html[data-admin][data-theme='light'] {
-  --bg: 242 245 252;
-  --surface: 255 255 255;
-  --surface-2: 234 239 250;
-  --line: 20 40 90;
-  --line-alpha: 0.13;
-  --control: 110 122 150;
-  --text: 12 20 40;
-  --muted: 75 88 120;
-  --accent: 24 92 210;
-  --accent-ink: 255 255 255;
-  --accent-2: 8 120 150;
-}
-
 /* Theme-independent tokens ------------------------------------------------ */
 :root {
   --font-display: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -118,11 +90,11 @@ html[data-admin][data-theme='light'] {
   --font-accent: 'Instrument Serif', Georgia, serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radius scale: 6 / 10 / 14 / 18 + full (tighter = more "official site") */
-  --radius-1: 6px;    /* tags, code, small chips            */
-  --radius-2: 12px;   /* inputs, small cards, menus         */
-  --radius-3: 18px;   /* cards, panels                      */
-  --radius-4: 24px;   /* hero panels, bento tiles, media    */
+  /* Radius scale: 3 / 4 / 6 / 8 */
+  --radius-1: 3px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-4: 8px;
 
   /* Accent glow for hover / focus (theme-aware through --accent) */
   --glow: 0 0 0 1px rgb(var(--accent) / 0.55), 0 10px 48px -10px rgb(var(--accent) / 0.5);

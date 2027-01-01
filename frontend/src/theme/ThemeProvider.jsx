@@ -9,7 +9,7 @@ import { watchRuntimeFlags } from './runtimeFlags';
  * theme-color meta and storage in sync afterwards.
  */
 const STORAGE_KEY = 'theme';
-const META_COLOR = { dark: '#0B0B0F', light: '#F6F3EC' }; // mirrors --bg in tokens.css
+const META_COLOR = { dark: '#060B18', light: '#F2F5FC' }; // mirrors --bg in tokens.css
 
 const ThemeContext = createContext(null);
 

@@ -47,3 +47,20 @@ mirror the same keys in your hosting provider's dashboard for production.
 node -e "console.log(require('bcryptjs').hashSync('yourpassword', 10))"
 ```
 Paste the output into `ADMIN_PASSWORD_HASH`.
+
+## Public website and admin console (two static sites)
+
+The frontend folder builds two separate sites:
+
+| Site | Build command | Publish folder | Local dev |
+|---|---|---|---|
+| Public website | `npm run build` | `dist` | `npm run dev` |
+| Admin console | `npm run build:admin` | `dist-admin` | `npm run dev:admin` (port 5174) |
+
+To deploy the admin console:
+
+1. Create the `gervasportfolio-admin` static site (it is in `render.yaml`).
+2. Add a rewrite rule `/*` to `/index.html`.
+3. Set `VITE_API_URL` (the API) and `VITE_SITE_URL` (the public website) on it.
+4. On the API, set `CLIENT_URLS=<public site URL>,<admin site URL>` and keep `CLIENT_URL` as the public site URL (it is used in email links).
+5. Sign in at the admin site's `/login`. The old `/admin` address on the public site no longer exists.

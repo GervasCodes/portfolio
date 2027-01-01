@@ -131,7 +131,7 @@ export default function AdminProjectsPage() {
                 <td className="px-5 py-3">{project.title}</td>
                 <td className="px-5 py-3 hidden sm:table-cell text-muted">{project.category}</td>
                 <td className="px-5 py-3">
-                  <span className={`text-xs px-2.5 py-1 rounded-full ${project.status === 'published' ? 'bg-success/10 text-success' : 'bg-ink/5 text-muted'}`}>
+                  <span className={`text-xs px-2.5 py-1 rounded-md ${project.status === 'published' ? 'bg-success/10 text-success' : 'bg-ink/5 text-muted'}`}>
                     {project.status}
                   </span>
                 </td>

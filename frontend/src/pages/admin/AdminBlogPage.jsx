@@ -114,7 +114,7 @@ export default function AdminBlogPage() {
                 <td className="px-5 py-3">{post.title}</td>
                 <td className="px-5 py-3 hidden sm:table-cell text-muted">{post.views ?? 0}</td>
                 <td className="px-5 py-3">
-                  <span className={`text-xs px-2.5 py-1 rounded-full ${post.status === 'published' ? 'bg-success/10 text-success' : 'bg-ink/5 text-muted'}`}>
+                  <span className={`text-xs px-2.5 py-1 rounded-md ${post.status === 'published' ? 'bg-success/10 text-success' : 'bg-ink/5 text-muted'}`}>
                     {post.status}
                   </span>
                 </td>

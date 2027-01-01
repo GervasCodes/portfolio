@@ -11,7 +11,7 @@ import { isRealUrl } from '@/utils/projectContent';
 
 const EMPTY = { name: '', email: '', subject: '', message: '' };
 const MAX_MESSAGE = 5000;
-const CHANNEL = 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink';
+const CHANNEL = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line px-4 text-sm text-muted transition-colors duration-fast hover:border-control hover:text-ink';
 
 function CopyEmail({ email }) {
   const [copied, setCopied] = useState(false);
@@ -166,7 +166,7 @@ export default function Contacts({ profile }) {
           <Card spotlight={false} raised className="p-6 md:p-10">
             {status === 'success' ? (
               <div role="status" className="py-6 text-center md:py-10">
-                <span aria-hidden="true" className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
+                <span aria-hidden="true" className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-md bg-success/15 text-success">
                   <Check size={28} />
                 </span>
                 <h2 ref={successRef} tabIndex={-1} className="font-display text-3xl font-normal leading-tight tracking-tight outline-none md:text-4xl">

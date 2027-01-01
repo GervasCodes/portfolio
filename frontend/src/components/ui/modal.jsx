@@ -82,7 +82,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = 'max-
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-full text-muted hover:text-ink hover:bg-ink/10 transition-colors duration-fast"
+                className="ml-auto w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-md text-muted hover:text-ink hover:bg-ink/10 transition-colors duration-fast"
                 aria-label="Close"
               >
                 <X size={18} aria-hidden="true" />

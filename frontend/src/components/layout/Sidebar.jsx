@@ -5,16 +5,16 @@ import { LayoutDashboard, FolderKanban, Newspaper, Settings, LogOut, User, Award
 import { PortfolioAPI } from '@/services/api';
 
 const NAV = [
-  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/admin/profile', label: 'Profile', icon: User },
-  { href: '/admin/skills', label: 'Skills', icon: BarChart3 },
-  { href: '/admin/experience', label: 'Experience', icon: Briefcase },
-  { href: '/admin/projects', label: 'Projects', icon: FolderKanban },
-  { href: '/admin/blog', label: 'Blog', icon: Newspaper },
-  { href: '/admin/certificates', label: 'Certificates', icon: Award },
-  { href: '/admin/achievements', label: 'Achievements', icon: Trophy },
-  { href: '/admin/subscribers', label: 'Subscribers', icon: Mail },
-  { href: '/admin/setting', label: 'Settings', icon: Settings },
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/profile', label: 'Profile', icon: User },
+  { href: '/skills', label: 'Skills', icon: BarChart3 },
+  { href: '/experience', label: 'Experience', icon: Briefcase },
+  { href: '/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/blog', label: 'Blog', icon: Newspaper },
+  { href: '/certificates', label: 'Certificates', icon: Award },
+  { href: '/achievements', label: 'Achievements', icon: Trophy },
+  { href: '/subscribers', label: 'Subscribers', icon: Mail },
+  { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
 function NavLinks({ pathname, onNavigate }) {
@@ -28,10 +28,10 @@ function NavLinks({ pathname, onNavigate }) {
             to={href}
             onClick={onNavigate}
             aria-current={active ? 'page' : undefined}
-            className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm whitespace-nowrap transition-colors ${
+            className={`relative flex items-center gap-3 px-3 py-2.5 rounded-md text-sm whitespace-nowrap transition-colors ${
               active
-                ? 'bg-accent/10 text-accent font-medium border border-accent/30'
-                : 'text-ink/60 hover:text-ink hover:bg-ink/5 border border-transparent'
+                ? 'bg-accent/10 text-accent font-medium border-l-2 border-l-accent'
+                : 'text-muted hover:text-ink hover:bg-ink/5 border-l-2 border-l-transparent'
             }`}
           >
             <Icon size={16} className={active ? 'text-accent' : ''} />
@@ -54,22 +54,20 @@ export default function Sidebar() {
       window.localStorage.removeItem('portfolio_token');
       window.localStorage.removeItem('portfolio_csrf');
     }
-    navigate('/admin/login');
+    navigate('/login');
   };
 
   return (
-    <aside className="w-full md:w-60 shrink-0 md:h-[calc(100dvh-2rem)] md:sticky md:top-4">
-      <div className="surface rounded-2xl p-4 h-full flex flex-col min-h-0">
+    <aside className="w-full md:w-60 shrink-0 md:h-[100dvh] md:sticky md:top-0 bg-surface border-b md:border-b-0 md:border-r border-line">
+      <div className="p-4 h-full flex flex-col min-h-0">
         {/* Mobile: compact top bar (logo + hamburger + logout) that opens a
             proper drawer below it, instead of a horizontally-scrolling nav
             that only ever showed a couple of items at a time. Desktop
             (md+) is unchanged — full stacked sidebar. */}
         <div className="w-full flex items-center justify-between gap-2 md:block">
-          <div className="flex items-center gap-2.5 px-2 pb-0 md:pb-6">
-            <div className="w-8 h-8 rounded-xl bg-accent flex items-center justify-center shrink-0">
-              <span className="font-semibold text-accent-ink">G</span>
-            </div>
-            <span className="font-display font-semibold">Admin Panel</span>
+          <div className="px-3 md:pb-5 md:mb-3 md:border-b md:border-line">
+            <p className="font-semibold leading-tight">Administration</p>
+            <p className="text-xs text-muted">Portfolio content</p>
           </div>
 
           <div className="flex items-center gap-1 md:hidden">
@@ -78,14 +76,14 @@ export default function Sidebar() {
               aria-label="Toggle admin menu"
               aria-expanded={open}
               aria-controls="admin-mobile-nav"
-              className="flex items-center justify-center p-2.5 rounded-xl text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors shrink-0"
+              className="flex items-center justify-center p-2.5 rounded-md text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors shrink-0"
             >
               {open ? <X size={16} /> : <Menu size={16} />}
             </button>
             <button
               onClick={handleLogout}
               aria-label="Logout"
-              className="flex items-center justify-center p-2.5 rounded-xl text-ink/60 hover:text-danger hover:bg-danger/5 transition-colors shrink-0"
+              className="flex items-center justify-center p-2.5 rounded-md text-ink/60 hover:text-danger hover:bg-danger/5 transition-colors shrink-0"
             >
               <LogOut size={16} />
             </button>
@@ -118,7 +116,7 @@ export default function Sidebar() {
 
         <button
           onClick={handleLogout}
-          className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-ink/60 hover:text-danger hover:bg-danger/5 transition-colors shrink-0 mt-3 border-t border-line pt-3"
+          className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-ink/60 hover:text-danger hover:bg-danger/5 transition-colors shrink-0 mt-3 border-t border-line pt-3"
         >
           <LogOut size={16} />
           Logout

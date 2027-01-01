@@ -60,7 +60,7 @@ export default function AdminProfilePage() {
     <AdminShell title="Profile" description="This information powers your public homepage, about, and resume pages.">
       <div className="surface rounded-2xl p-6 space-y-6 max-w-3xl">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-ink/5 border border-ink/10 overflow-hidden flex items-center justify-center">
+          <div className="w-16 h-16 rounded-md bg-ink/5 border border-ink/10 overflow-hidden flex items-center justify-center">
             {profile.avatar_url ? (
               <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
             ) : (

@@ -106,8 +106,6 @@ function buildRobots() {
   return [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /admin/',
     '',
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     '',

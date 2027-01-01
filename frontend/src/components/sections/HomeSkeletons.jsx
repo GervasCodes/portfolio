@@ -9,18 +9,18 @@ export function HeroSkeleton() {
         style={{ paddingTop: 'calc(var(--navbar-h) + 2.5rem)' }}
       >
         <div className="lg:col-span-8">
-          <Skeleton className="h-8 w-56 rounded-full" />
+          <Skeleton className="h-8 w-56 rounded-md" />
           <Skeleton className="mt-8 h-4 w-40" />
           <Skeleton className="mt-4 h-16 w-full max-w-2xl md:h-28" />
           <Skeleton className="mt-3 h-16 w-2/3 max-w-lg md:h-28" />
           <Skeleton className="mt-8 h-6 w-full max-w-xl" />
           <div className="mt-10 flex gap-3">
-            <Skeleton className="h-14 w-44 rounded-full" />
-            <Skeleton className="h-14 w-36 rounded-full" />
+            <Skeleton className="h-14 w-44 rounded-md" />
+            <Skeleton className="h-14 w-36 rounded-md" />
           </div>
         </div>
         <div className="mx-auto w-full max-w-xs sm:max-w-sm lg:col-span-4 lg:max-w-none">
-          <Skeleton className="aspect-[4/5] w-full rounded-3xl" />
+          <Skeleton className="aspect-[4/5] w-full rounded-lg" />
         </div>
       </div>
     </section>

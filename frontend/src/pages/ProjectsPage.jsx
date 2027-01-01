@@ -19,11 +19,11 @@ function WorkSkeleton() {
   return (
     <div aria-hidden="true">
       <div className="mb-8 flex gap-3 md:mb-10">
-        <Skeleton className="h-11 w-full sm:w-80 !rounded-full" />
-        <Skeleton className="ml-auto hidden h-11 w-40 !rounded-full sm:block" />
+        <Skeleton className="h-11 w-full sm:w-80 !rounded-md" />
+        <Skeleton className="ml-auto hidden h-11 w-40 !rounded-md sm:block" />
       </div>
       <div className="mb-8 flex flex-wrap gap-2 md:mb-10">
-        {[20, 28, 24, 32].map((w) => <Skeleton key={w} className="h-9 !rounded-full" style={{ width: `${w * 4}px` }} />)}
+        {[20, 28, 24, 32].map((w) => <Skeleton key={w} className="h-9 !rounded-md" style={{ width: `${w * 4}px` }} />)}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[26rem] !rounded-2xl" />)}
@@ -97,7 +97,7 @@ export default function ProjectsPage() {
             seed="work-empty"
             title="Case studies are on the way"
             description="Projects will appear here as soon as they are published."
-            action={<Button href="/contact" variant="secondary">Start a project</Button>}
+            action={<Button href="/contact" variant="secondary">Contact me</Button>}
           />
         )}
 

@@ -4,7 +4,7 @@ import { PortfolioAPI } from '@/services/api';
 
 /**
  * Guards admin dashboard pages: verifies the JWT with the backend and
- * redirects to /admin/login if it's missing or invalid.
+ * redirects to /login if it's missing or invalid.
  */
 export function useAdminAuth() {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ export function useAdminAuth() {
       const { error } = await PortfolioAPI.me();
       if (!mounted) return;
       if (error) {
-        navigate('/admin/login', { replace: true });
+        navigate('/login', { replace: true });
       } else {
         setChecking(false);
       }

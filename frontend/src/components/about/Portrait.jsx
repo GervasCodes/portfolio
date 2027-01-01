@@ -10,7 +10,7 @@ import { initials } from '@/utils/aboutContent';
 export default function Portrait({ name, src }) {
   return (
     <figure className="relative m-0">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface-2 shadow-glow">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface-2">
         {src ? (
           <>
             <img

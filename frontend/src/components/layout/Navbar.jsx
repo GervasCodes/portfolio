@@ -11,18 +11,15 @@ import { useCommandPalette } from '@/hooks/useCommandPalette';
 import { lockScroll } from '@/utils/scrollLock';
 
 /**
- * Official-site header: full-width bar, hairline bottom border (glass is allowed only here and in the command palette).
- *  - shrinks after 24 px of scroll (height + width; the page offset does NOT
- *    change, so there is no layout shift)
- *  - sliding active-link indicator (framer-motion layoutId; instant under
- *    prefers-reduced-motion thanks to <MotionConfig reducedMotion="user">)
+ * Official-site header: full-width solid bar with an accent top rule.
+ *  - solid bar, fixed height, underline on the active link
  *  - theme toggle + Cmd/Ctrl+K button
  *  - mobile: full-screen menu with staggered links, focus trap, Escape, scroll lock
  */
 
 // Page offset: 12 px gap above the bar + 64 px bar + 4 px breathing room.
 // Pages read it as `var(--navbar-h)`; it is fixed so shrinking never moves content.
-const NAV_OFFSET = '60px';
+const NAV_OFFSET = '68px';
 const EASE = [0.22, 1, 0.36, 1];
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -43,20 +40,12 @@ export default function Navbar() {
   const overlayRef = useRef(null);
   const menuButtonRef = useRef(null);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   const name = profile?.full_name || settings?.site_title || 'Portfolio';
   const startHref = profile?.email ? `mailto:${profile.email}` : '/contact';
 
   useEffect(() => {
     document.documentElement.style.setProperty('--navbar-h', NAV_OFFSET);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const closeMenu = useCallback((restoreFocus = true) => {
@@ -104,16 +93,16 @@ export default function Navbar() {
   return (
     <>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
-        <div className="glass !rounded-none !border-x-0 !border-t-0 !shadow-none">
+        <div className="page-band border-t-4 border-t-accent">
         <div className="container-page">
           <nav
             aria-label="Primary"
-            className={`flex items-center justify-between gap-3 transition-[height] duration-slow ease-standard ${scrolled ? 'h-12' : 'h-[60px]'}`}
+            className={`flex items-center justify-between gap-3 h-16`}
           >
             <Link
               to="/"
               aria-label={`${name} — home`}
-              className="flex min-h-11 min-w-0 shrink items-center gap-2.5 rounded-full pr-2 text-ink"
+              className="flex min-h-11 min-w-0 shrink items-center gap-2.5 rounded-md pr-2 text-ink"
             >
               <span className="truncate font-display text-base font-semibold leading-none tracking-tight">{name}</span>
             </Link>
@@ -131,14 +120,7 @@ export default function Navbar() {
                   >
                     {({ isActive }) => (
                       <>
-                        {isActive && (
-                          <motion.span
-                            layoutId="nav-active"
-                            aria-hidden="true"
-                            className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent"
-                            transition={{ duration: 0.3, ease: EASE }}
-                          />
-                        )}
+                        {isActive && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-0.5 bg-accent" />}
                         <span className="relative">{link.label}</span>
                       </>
                     )}
@@ -154,7 +136,7 @@ export default function Navbar() {
                 aria-label="Search and commands"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Control+K Meta+K"
-                className="hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink md:inline-flex"
+                className="hidden h-10 w-10 items-center justify-center rounded-md text-muted transition-colors duration-fast hover:text-ink md:inline-flex"
               >
                 <SearchIcon size={18} aria-hidden="true" />
               </button>
@@ -163,11 +145,12 @@ export default function Navbar() {
                 onClick={openPalette}
                 aria-label="Search and commands"
                 aria-haspopup="dialog"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-fast hover:text-ink md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted transition-colors duration-fast hover:text-ink md:hidden"
               >
                 <SearchIcon size={18} aria-hidden="true" />
               </button>
               <ThemeToggle />
+              <span className="hidden lg:inline-flex"><Button href="/contact" size="sm">Contact me</Button></span>
               <button
                 ref={menuButtonRef}
                 type="button"
@@ -175,7 +158,7 @@ export default function Navbar() {
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 aria-expanded={open}
                 aria-controls="mobile-nav-menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink md:hidden"
               >
                 {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               </button>
@@ -222,7 +205,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.1 + links.length * 0.06, duration: 0.45, ease: EASE } }}
                 className="mt-10 flex flex-wrap items-center gap-3"
               >
-                <Button href={startHref} size="md">Start a project</Button>
+                <Button href={startHref} size="md">Contact me</Button>
               </motion.div>
             </div>
           </motion.div>
