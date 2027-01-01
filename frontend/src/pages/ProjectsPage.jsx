@@ -10,6 +10,7 @@ import ErrorState from '@/components/ui/ErrorState';
 import EmptyState from '@/components/ui/EmptyState';
 import { useAllProjects } from '@/hooks/useAllProjects';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import Seo from '@/components/seo/Seo';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useSiteSettings, buildTitle } from '@/hooks/useSiteSettings';
 import { filterProjects, listCategories, listTech } from '@/utils/projectContent';
@@ -78,6 +79,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="pb-24" style={{ paddingTop: 'calc(var(--navbar-h) + 3rem)' }}>
+      <Seo path="/projects" description="Projects by Gervas Gervas: what each one does and how it was built." />
       <div className="container-page">
         <SectionHeader
           as="h1"

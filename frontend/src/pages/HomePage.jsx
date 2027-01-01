@@ -6,7 +6,7 @@ import Seo from '@/components/seo/Seo';
 import { PortfolioAPI } from '@/services/api';
 import { useProfile } from '@/hooks/useProfile';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
-import { truncate, resolveImage } from '@/utils/seo';
+import { truncate, resolveImage, absoluteUrl } from '@/utils/seo';
 import { topCategories, getProcessSteps, latestWork, recognitionItems } from '@/utils/homeContent';
 
 // Landing page. Everything shown comes from the CMS; a section with nothing to
@@ -44,9 +44,23 @@ export default function HomePage() {
     settings?.site_title ||
     (profile?.full_name && profile?.title ? `${profile.full_name} — ${profile.title}` : 'Portfolio');
 
+  // Tells search engines who the site is about, using only what the profile holds.
+  const person = profile?.full_name
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.full_name,
+        jobTitle: profile.title || undefined,
+        url: absoluteUrl('/'),
+        image: profile.avatar_url ? resolveImage(profile.avatar_url) : undefined,
+        sameAs: [profile.github_url, profile.linkedin_url, profile.instagram_url].filter(Boolean),
+      }
+    : undefined;
+
   return (
     <>
       <Seo
+        structuredData={person}
         title={siteTitle}
         description={truncate(settings?.site_description || profile?.tagline || profile?.bio || 'Portfolio and case studies.')}
         path="/"

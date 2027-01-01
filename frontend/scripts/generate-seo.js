@@ -34,19 +34,17 @@ const __dirname = path.dirname(__filename);
 loadDotEnvIfPresent();
 
 const API_URL = (process.env.VITE_API_URL || 'https://portfolio-backend-7o3j.onrender.com').replace(/\/+$/, '');
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://example.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://gervas.online').replace(/\/+$/, '');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 // Public, indexable routes that aren't tied to dynamic content.
 const STATIC_ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/about', changefreq: 'monthly', priority: '0.8' },
-  { path: '/skills', changefreq: 'monthly', priority: '0.6' },
-  { path: '/experience', changefreq: 'monthly', priority: '0.6' },
   { path: '/projects', changefreq: 'weekly', priority: '0.9' },
   { path: '/blog', changefreq: 'weekly', priority: '0.9' },
   { path: '/resume', changefreq: 'monthly', priority: '0.5' },
-  { path: '/contacts', changefreq: 'yearly', priority: '0.5' },
+  { path: '/contact', changefreq: 'yearly', priority: '0.5' },
 ];
 
 async function fetchJson(url) {

@@ -5,6 +5,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import ErrorState from '@/components/ui/ErrorState';
 import Skeleton from '@/components/ui/Skeleton';
 import { PortfolioAPI } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useSiteSettings, buildTitle } from '@/hooks/useSiteSettings';
 import {
@@ -102,6 +103,7 @@ export default function ResumePage() {
 
   return (
     <div className="resume-print-area pb-24" style={{ paddingTop: 'calc(var(--navbar-h) + 3rem)' }}>
+      <Seo path="/resume" description="Résumé of Gervas Gervas, full-stack developer." />
       <div className="container-page max-w-3xl">
         {failed && (
           <ErrorState title="Could not load the resume" message="Check your connection and try again." onRetry={retry} />

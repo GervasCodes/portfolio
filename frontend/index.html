@@ -60,29 +60,20 @@
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Full-stack developer portfolio." />
     <!--
-      This is only the pre-JS fallback shown for a split second before
-      React mounts. The real, per-page title (driven by the "Site Title"
-      field in Admin → Settings) is set by useDocumentTitle/useSiteSettings
-      once the app loads — see src/hooks/useSiteSettings.js.
+      Defaults read by search and link-preview bots before JavaScript runs.
+      data-rh="true" makes Seo.jsx replace them per page instead of duplicating them.
     -->
-    <title>Portfolio</title>
-
-    <!--
-      Static fallback for crawlers that don't execute JS (some social-card
-      bots) — see the caveat documented in components/seo/Seo.jsx. Once
-      the app mounts, Seo.jsx overrides these with the real per-page
-      title/description/image via react-helmet-async.
-    -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Portfolio" />
-    <meta property="og:description" content="Full-stack developer portfolio." />
-    <meta property="og:image" content="/og-default.jpg" />
+    <title>Gervas Gervas | Full-stack developer</title>
+    <meta data-rh="true" name="description" content="Gervas Gervas is a full-stack developer. See projects, experience and certificates, and get in touch." />
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:title" content="Gervas Gervas | Full-stack developer" />
+    <meta data-rh="true" property="og:description" content="Gervas Gervas is a full-stack developer. See projects, experience and certificates, and get in touch." />
+    <meta data-rh="true" property="og:image" content="https://gervas.online/og-default.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/og-default.jpg" />
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:image" content="https://gervas.online/og-default.jpg" />
     <!-- Fonts are self-hosted via @fontsource (imported in src/main.jsx). -->
   </head>
   <body class="antialiased">
