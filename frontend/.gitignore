@@ -1,6 +1,5 @@
 node_modules
 dist
-dist-admin
 .env
 .env.example
 .env.local

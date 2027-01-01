@@ -13,7 +13,7 @@ import '@/index.css';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename="/admin">
         <MotionConfig reducedMotion="user">
           <ThemeProvider>
             <ToastProvider>

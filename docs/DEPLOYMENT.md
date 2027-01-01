@@ -48,19 +48,15 @@ node -e "console.log(require('bcryptjs').hashSync('yourpassword', 10))"
 ```
 Paste the output into `ADMIN_PASSWORD_HASH`.
 
-## Public website and admin console (two static sites)
+## Admin console at /admin
 
-The frontend folder builds two separate sites:
+`npm run build` builds the public site into `dist` and the admin console into
+`dist/admin`. One static site serves both. Local admin dev: `npm run dev:admin`,
+then open http://localhost:5174/admin/.
 
-| Site | Build command | Publish folder | Local dev |
-|---|---|---|---|
-| Public website | `npm run build` | `dist` | `npm run dev` |
-| Admin console | `npm run build:admin` | `dist-admin` | `npm run dev:admin` (port 5174) |
+On the static site, add these rewrite rules **above** the `/*` rule:
 
-To deploy the admin console:
-
-1. Create the `gervasportfolio-admin` static site (it is in `render.yaml`).
-2. Add a rewrite rule `/*` to `/index.html`.
-3. Set `VITE_API_URL` (the API) and `VITE_SITE_URL` (the public website) on it.
-4. On the API, set `CLIENT_URLS=<public site URL>,<admin site URL>` and keep `CLIENT_URL` as the public site URL (it is used in email links).
-5. Sign in at the admin site's `/login`. The old `/admin` address on the public site no longer exists.
+| Source | Destination | Action |
+|---|---|---|
+| `/admin` | `/admin/index.html` | Rewrite |
+| `/admin/*` | `/admin/index.html` | Rewrite |

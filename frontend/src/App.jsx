@@ -9,7 +9,7 @@ import { lazyWithRetry } from '@/utils/lazyWithRetry';
 // Every route is loaded on demand instead of being bundled into the
 // initial JS payload. This is what actually fixes the "chunk larger
 // than 500kB" warning: for example react-markdown gets its own
-// chunk that only downloads when a route needs it. The admin console is a
+// chunk that only downloads when a route needs it. The admin console (/admin) is a
 // separate app: see admin/ and src/admin/AdminApp.jsx.
 //
 // lazyWithRetry (instead of React.lazy) auto-recovers when a chunk

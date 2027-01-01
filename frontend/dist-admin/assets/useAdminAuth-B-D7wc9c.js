@@ -1,0 +1,1 @@
+import{u as n,r}from"./index-COgKtYBq.js";import{P as u}from"./api-Bqb4dPiU.js";function f(){const e=n(),[s,a]=r.useState(!0);return r.useEffect(()=>{let t=!0;return(async()=>{const{error:o}=await u.me();t&&(o?e("/login",{replace:!0}):a(!1))})(),()=>{t=!1}},[e]),{checking:s}}export{f as u};

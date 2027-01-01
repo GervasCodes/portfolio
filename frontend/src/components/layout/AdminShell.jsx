@@ -1,8 +1,6 @@
 import Sidebar from './Sidebar';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 
-const SITE_URL = import.meta.env.VITE_SITE_URL;
-
 /** Console layout (sidebar, title bar, content) for every admin page except sign in. */
 export default function AdminShell({ title, description, children }) {
   return (
@@ -15,11 +13,9 @@ export default function AdminShell({ title, description, children }) {
             {description && <p className="text-sm text-muted">{description}</p>}
           </div>
           <div className="flex items-center gap-3">
-            {SITE_URL && (
-              <a href={SITE_URL} target="_blank" rel="noreferrer" className="text-sm text-accent underline underline-offset-4">
-                View website
-              </a>
-            )}
+            <a href="/" target="_blank" rel="noreferrer" className="text-sm text-accent underline underline-offset-4">
+              View website
+            </a>
             <ThemeToggle />
           </div>
         </div>

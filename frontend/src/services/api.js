@@ -76,8 +76,8 @@ api.interceptors.response.use(
         window.localStorage.removeItem('portfolio_token');
         window.localStorage.removeItem('portfolio_csrf');
         // Only the admin app has a login page; the public site just reports the error.
-        if (import.meta.env.MODE === 'admin' && window.location.pathname !== '/login') {
-          window.location.href = '/login';
+        if (import.meta.env.MODE === 'admin' && window.location.pathname !== '/admin/login') {
+          window.location.href = '/admin/login';
         }
       }
       throw err;
