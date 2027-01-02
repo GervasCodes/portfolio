@@ -8,7 +8,7 @@
     "dev:admin": "vite --mode admin --port 5174",
     "build:admin": "vite build --mode admin",
     "seo:generate": "node scripts/generate-seo.js",
-    "build": "node scripts/generate-seo.js && vite build && vite build --mode admin",
+    "build": "node scripts/generate-seo.js && vite build && node scripts/prerender.js && vite build --mode admin",
     "preview": "vite preview",
     "lint": "eslint .",
     "check:design": "node scripts/check-design.js"

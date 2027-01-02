@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'https://portfolio-backend-7o3j.onrender.com';
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://portfolio-backend-h4y3.onrender.com';
 
 export const api = axios.create({
   baseURL: `${BASE_URL}/api`,   // FIX: all backend routes are mounted under /api

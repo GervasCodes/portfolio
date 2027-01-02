@@ -33,7 +33,7 @@ const __dirname = path.dirname(__filename);
 
 loadDotEnvIfPresent();
 
-const API_URL = (process.env.VITE_API_URL || 'https://portfolio-backend-7o3j.onrender.com').replace(/\/+$/, '');
+const API_URL = (process.env.VITE_API_URL || 'https://portfolio-backend-h4y3.onrender.com').replace(/\/+$/, '');
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://gervas.online').replace(/\/+$/, '');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -100,9 +100,16 @@ function buildSitemap(projectSlugs, blogSlugs) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
+// A crawler obeys only the most specific group that names it, so every name
+// shares one group with the same rules.
+const CRAWLERS = [
+  'Googlebot', 'Googlebot-Image', 'Bingbot', 'DuckDuckBot', 'Applebot', 'YandexBot',
+  'facebookexternalhit', 'Twitterbot', 'LinkedInBot', 'WhatsApp', '*',
+];
+
 function buildRobots() {
   return [
-    'User-agent: *',
+    ...CRAWLERS.map((bot) => `User-agent: ${bot}`),
     'Allow: /',
     'Disallow: /admin',
     '',

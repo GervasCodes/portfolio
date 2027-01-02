@@ -103,7 +103,7 @@ export default function ResumePage() {
 
   return (
     <div className="resume-print-area pb-24" style={{ paddingTop: 'calc(var(--navbar-h) + 3rem)' }}>
-      <Seo path="/resume" description="Résumé of Gervas Gervas, full-stack developer." />
+      <Seo title={buildTitle('Resume', settings, data?.profile?.full_name)} path="/resume" description="Résumé of Gervas Gervas, full-stack developer." />
       <div className="container-page max-w-3xl">
         {failed && (
           <ErrorState title="Could not load the resume" message="Check your connection and try again." onRetry={retry} />

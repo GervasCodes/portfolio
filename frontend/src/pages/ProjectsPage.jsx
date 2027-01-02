@@ -79,7 +79,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="pb-24" style={{ paddingTop: 'calc(var(--navbar-h) + 3rem)' }}>
-      <Seo path="/projects" description="Projects by Gervas Gervas: what each one does and how it was built." />
+      <Seo title={buildTitle('Work', settings)} path="/projects" description="Projects by Gervas Gervas: what each one does and how it was built." />
       <div className="container-page">
         <SectionHeader
           as="h1"

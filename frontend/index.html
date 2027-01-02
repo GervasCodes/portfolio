@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#060B18" />
@@ -39,7 +39,7 @@
           var m = location.pathname.match(/^\/(projects|blog)\/([^/]+)\/?$/);
           if (!m || !window.fetch) return;
           var base = '%VITE_API_URL%';
-          if (base.charAt(0) === '%') base = 'https://portfolio-backend-7o3j.onrender.com';
+          if (base.charAt(0) === '%') base = 'https://portfolio-backend-h4y3.onrender.com';
           var slug = decodeURIComponent(m[2]);
           var key = '/' + m[1] + '/' + slug;
           var p = fetch(base + '/api/' + m[1] + '/' + encodeURIComponent(slug), { credentials: 'include' })
@@ -74,6 +74,10 @@
     <meta property="og:image:height" content="630" />
     <meta data-rh="true" name="twitter:card" content="summary_large_image" />
     <meta data-rh="true" name="twitter:image" content="https://gervas.online/og-default.jpg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:site_name" content="Gervas Gervas" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gervas.online/#website", "url": "https://gervas.online/", "name": "Gervas Gervas", "alternateName": "gervas.online", "publisher": {"@id": "https://gervas.online/#person"}}, {"@type": "Person", "@id": "https://gervas.online/#person", "name": "Gervas Gervas", "url": "https://gervas.online/", "image": "https://gervas.online/logo.png"}]}</script>
     <!-- Fonts are self-hosted via @fontsource (imported in src/main.jsx). -->
   </head>
   <body class="antialiased">
